@@ -6,15 +6,13 @@
     "address_en": "30 I. Chavchavadze Ave, Tbilisi",
     "map": "https://maps.app.goo.gl/XN43CipzVdFyaz689",
     "facebook": "https://www.facebook.com/GIC.GeorgianImportCompany",
-    "instagram": "https://www.instagram.com/gicgeorgia/",
-    "linkedin": "",
-    "whatsapp": ""
+    "instagram": "https://www.instagram.com/gicgeorgia/"
   },
   "cta": {
     "enabled": true,
     "title_ka": "გჭირდებათ დამცავი ფირი?",
     "title_en": "Need window film?",
-    "text_ka": "დაგვირეკეთ ან მოგვწერეთ — შეგირჩევთ თქვენს ობიექტზე შესაფერის ფირს.",
-    "text_en": "Call or write to us — we will help you choose the right film for your building."
+    "text_ka": "დაგვირეკეთ ან მოგვწერეთ - შეგირჩევთ თქვენი სივრცის შესაფერის ფირს.",
+    "text_en": "Call or write to us - we will help you choose the right film for your building."
   }
 }
