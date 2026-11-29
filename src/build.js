@@ -22,8 +22,8 @@ const ASSET_V = Date.now().toString(36);
 
 /* ---------------- helpers ---------------- */
 const esc = (s) => String(s == null ? '' : s)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
+  .replace(/"/g, '"').replace(/'/g, ''');
 
 const t = (key, lang) => {
   const s = site.strings || {};
@@ -169,6 +169,31 @@ const NAV = [
   ['contact', '/contact/'],
 ];
 
+const NAV_MAP = Object.fromEntries(NAV);
+const DEFAULT_NAV_ORDER = ['projects', 'services', 'films', 'news', 'contact'];
+
+function getNavItems() {
+  const rawOrder = Array.isArray(site.header_nav) && site.header_nav.length
+    ? site.header_nav
+    : DEFAULT_NAV_ORDER;
+  const seen = new Set();
+  const ordered = [];
+
+  for (const key of rawOrder) {
+    if (NAV_MAP[key] && !seen.has(key)) {
+      seen.add(key);
+      ordered.push([key, NAV_MAP[key]]);
+    }
+  }
+  for (const [key, href] of NAV) {
+    if (!seen.has(key)) {
+      seen.add(key);
+      ordered.push([key, href]);
+    }
+  }
+  return ordered;
+}
+
 function layout(lang, o) {
   const other = lang === 'ka' ? 'en' : 'ka';
   const canonical = abs(url(lang, o.path));
@@ -177,7 +202,8 @@ function layout(lang, o) {
   const title = o.title ? `${o.title} — GIC` : `GIC — ${heroTitle}`;
   const desc = trimWords(o.description || heroDesc, 30);
   const ogImage = abs(o.image || (site.hero && site.hero.image) || '/assets/hero.jpg');
-  const navItems = NAV.map(([k, p]) =>
+  const activeNav = getNavItems();
+  const navItems = activeNav.map(([k, p]) =>
     `<li class="${o.section === k ? 'is-current' : ''}"><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('');
   const langSwitch = LANGS.map((l) =>
     `<li class="${l === lang ? 'is-active' : ''}"><a href="${url(l, o.path)}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a></li>`).join('');
@@ -189,6 +215,35 @@ function layout(lang, o) {
     c.linkedin ? `<li><a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>` : '',
     c.whatsapp ? `<li><a href="${esc(c.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a></li>` : '',
   ].filter(Boolean).join('');
+
+  const fConf = site.footer || {};
+  const fLogo = (fConf.logo && String(fConf.logo).trim()) || '/assets/logo-gic-white.png';
+  const fCols = {
+    about: `<div>
+        <img class="footer-logo" src="${esc(fLogo)}" alt="GIC" width="160" height="89">
+        <p>${esc(t('footer_about', lang))}</p>
+      </div>`,
+    pages: `<div>
+        <h4>${esc(t('pages', lang))}</h4>
+        <ul>${activeNav.map(([k, p]) => `<li><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('')}</ul>
+      </div>`,
+    contact: `<div>
+        <h4>${esc(t('contact', lang))}</h4>
+        <ul>
+          <li><a href="${telHref()}">${esc(c.phone || '')}</a></li>
+          <li><a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a></li>
+          <li><a href="${esc(c.map || '#')}" target="_blank" rel="noopener">${esc(pick(c, 'address', lang))}</a></li>
+          ${socialLinks}
+        </ul>
+      </div>`
+  };
+  const validCols = ['about', 'pages', 'contact'];
+  const requestedOrder = String(fConf.layout || 'about-pages-contact')
+    .split('-')
+    .map((x) => x.trim())
+    .filter((k) => validCols.includes(k));
+  const finalOrder = requestedOrder.concat(validCols.filter((k) => !requestedOrder.includes(k)));
+  const renderedCols = finalOrder.map((k) => fCols[k]).join('');
 
   return `<!DOCTYPE html>
 <html lang="${HTML_LANG[lang]}">
@@ -235,23 +290,7 @@ ${o.body}
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
-        <img class="footer-logo" src="/assets/logo-gic-white.png" alt="GIC" width="160" height="89">
-        <p>${esc(t('footer_about', lang))}</p>
-      </div>
-      <div>
-        <h4>${esc(t('pages', lang))}</h4>
-        <ul>${NAV.map(([k, p]) => `<li><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('')}</ul>
-      </div>
-      <div>
-        <h4>${esc(t('contact', lang))}</h4>
-        <ul>
-          <li><a href="${telHref()}">${esc(c.phone || '')}</a></li>
-          <li><a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a></li>
-          <li><a href="${esc(c.map || '#')}" target="_blank" rel="noopener">${esc(pick(c, 'address', lang))}</a></li>
-          ${socialLinks}
-        </ul>
-      </div>
+      ${renderedCols}
     </div>
     <div class="footer-bottom">© ${new Date().getFullYear()} ${esc(t('company', lang))}. ${esc(t('rights', lang))}</div>
   </div>
@@ -296,299 +335,4 @@ function projectCard(p, lang) {
 }
 
 function ctaBand(lang) {
-  const cta = site.cta || {};
-  if (cta.enabled === false) return '';
-  const c = site.contact || {};
-  return `<section class="section" style="padding-top:0"><div class="container"><div class="cta-band">
-  <div><h2>${esc(pick(cta, 'title', lang))}</h2><p>${esc(pick(cta, 'text', lang))}</p></div>
-  <div class="hero__actions" style="margin:0">
-    <a class="btn btn--primary" href="${telHref()}">${esc(c.phone || '')}</a>
-    <a class="btn btn--ghost" href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a>
-  </div>
-</div></div></section>`;
-}
-
-function filmCard(f, lang) {
-  const slug = f.slug || '';
-  const filmImg = f.image ? img(f.image, 800) : `/assets/film-${slug}.jpg`;
-  const cover = ['smart', 'energy', 'antitheft'].includes(slug) ? '' : ' film-card__img--contain';
-  const videos = collectVideos(f);
-  const videoBadge = videos.length ? `<span class="badge-video">${lang === 'ka' ? 'ვიდეო' : 'Video'}</span>` : '';
-  return `<a class="card film-card" href="${url(lang, `/films/#${slug}`)}">
-  <div class="film-card__img${cover}"><img src="${esc(filmImg)}" alt="${esc(pick(f, '', lang) || f[lang] || '')}" loading="lazy">${videoBadge}</div>
-  <div class="film-card__body"><h3>${esc(f[lang] || '')}</h3><p>${esc(pick(f, 'desc', lang))}</p></div>
-</a>`;
-}
-
-/* ---------------- pages ---------------- */
-function homePage(lang) {
-  const c = site.contact || {};
-  const h = site.hero || {};
-  const ab = site.about || {};
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'GIC',
-    legalName: t('company', lang),
-    url: abs(url(lang, '/')),
-    logo: abs('/assets/logo-gic.png'),
-    image: abs(h.image || '/assets/hero.jpg'),
-    telephone: c.phone,
-    email: c.email,
-    foundingDate: h.founded_year || '2013',
-    description: pick(h, 'text', lang),
-    address: { '@type': 'PostalAddress', streetAddress: pick(c, 'address', lang), addressLocality: lang === 'en' ? 'Tbilisi' : 'თბილისი', addressCountry: 'GE' },
-    sameAs: [c.facebook, c.instagram, c.linkedin].filter(Boolean),
-  };
-  const latest = projects.slice(0, 6);
-  const projCount = (h.projects_count_override && String(h.projects_count_override).trim()) || `${projects.length}+`;
-  const countries = (ab[`countries_${lang}`] || ab.countries_ka || []);
-  const aboutParas = (ab[`paragraphs_${lang}`] || ab.paragraphs_ka || []);
-  const heroVideos = collectVideos(h);
-
-  const body = `
-<section class="hero hero--image" style="background-image:url('${esc(h.image || '/assets/hero.jpg')}')">
-  <div class="container"><div class="hero__inner">
-    <span class="eyebrow">${esc(pick(h, 'eyebrow', lang))}</span>
-    <h1>${esc(pick(h, 'title', lang))}</h1>
-    <p>${esc(pick(h, 'text', lang))}</p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="${url(lang, '/contact/')}">${esc(pick(h, 'cta_primary', lang))}</a>
-      <a class="btn btn--ghost" href="${url(lang, '/projects/')}">${esc(pick(h, 'cta_secondary', lang))}</a>
-    </div>
-    ${heroVideos.length ? `<div class="hero__media">${renderVideoPlayer(heroVideos[0])}</div>` : ''}
-    <div class="hero__stats">
-      <div><strong>${esc(h.founded_year || '2013')}</strong><span>${esc(t('stat_year', lang))}</span></div>
-      <div><strong>${esc(projCount)}</strong><span>${esc(t('stat_projects', lang))}</span></div>
-      <div><strong>${countries.length}</strong><span>${esc(t('stat_countries', lang))}</span></div>
-    </div>
-  </div></div>
-</section>
-
-<section class="section"><div class="container split">
-  <div>
-    <span class="eyebrow">${esc(pick(ab, 'eyebrow', lang))}</span>
-    <h2>${esc(pick(ab, 'title', lang))}</h2>
-    <div class="entry-content">${aboutParas.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-  </div>
-  <div class="card">
-    <h3>${esc(t('brands_label', lang))}</h3>
-    <div class="chips">${countries.map((co) => `<span class="chip">${esc(co)}</span>`).join('')}</div>
-    <div class="badges">
-      ${ab.badge_1 ? `<img src="${esc(ab.badge_1)}" alt="Official partner — HAVERKAMP GmbH network" loading="lazy">` : ''}
-      ${ab.badge_2 ? `<img src="${esc(ab.badge_2)}" alt="PROFILON® Partner of HAVERKAMP GmbH" loading="lazy" style="max-height:70px">` : ''}
-    </div>
-  </div>
-</div></section>
-
-<section class="section section--alt"><div class="container">
-  <div class="section__head">
-    <div><span class="eyebrow">${esc(t('films_eyebrow', lang))}</span><h2>${esc(t('films_title', lang))}</h2></div>
-    <a class="btn btn--outline" href="${url(lang, '/films/')}">${esc(t('read_more', lang))}</a>
-  </div>
-  <div class="grid grid--3">${(site.films || []).map((f) => filmCard(f, lang)).join('')}</div>
-</div></section>
-
-${latest.length ? `<section class="section"><div class="container">
-  <div class="section__head">
-    <div><span class="eyebrow">${esc(t('projects_eyebrow', lang))}</span><h2>${esc(t('projects', lang))}</h2></div>
-    <a class="btn btn--outline" href="${url(lang, '/projects/')}">${esc(t('all_projects', lang))}</a>
-  </div>
-  <div class="grid grid--3">${latest.map((p) => projectCard(p, lang)).join('')}</div>
-</div></section>` : ''}
-
-<section class="section section--alt"><div class="container split">
-  <div>
-    <span class="eyebrow">${esc(t('services_eyebrow', lang))}</span>
-    <h2>${esc(t('services_title', lang))}</h2>
-    <a class="btn btn--outline" href="${url(lang, '/services/')}">${esc(t('read_more', lang))}</a>
-  </div>
-  <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
-</div></section>
-
-<section class="section" style="padding-bottom:40px"><div class="container">
-  <div class="section__head"><h2>${esc(t('brands_title', lang))}</h2></div>
-  <div class="brands">${(site.brands || []).map((b) => {
-    const slug = Array.isArray(b) ? b[0] : (b.slug || '');
-    const name = Array.isArray(b) ? b[1] : (b.name || '');
-    const logo = Array.isArray(b) ? `/assets/brand-${b[0]}.png` : (b.logo || `/assets/brand-${slug}.png`);
-    return `<div class="brands__item"><img src="${esc(logo)}" alt="${esc(name)}" loading="lazy"></div>`;
-  }).join('')}</div>
-</div></section>
-
-${ctaBand(lang)}`;
-  return layout(lang, {
-    path: '/', section: '', body,
-    head: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
-  });
-}
-
-function servicesPage(lang) {
-  const body = `${pageHero(lang, t('services', lang))}
-<section class="section"><div class="container split" style="align-items:start">
-  <div class="entry-content"><p>${esc(t('services_intro', lang))}</p></div>
-  <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
-</div></section>
-${ctaBand(lang)}`;
-  return layout(lang, { path: '/services/', section: 'services', title: t('services', lang), description: t('services_intro', lang), body });
-}
-
-function filmsPage(lang) {
-  const items = (site.films || []).map((f) => {
-    const slug = f.slug || '';
-    const filmImg = f.image ? img(f.image, 800) : `/assets/film-${slug}.jpg`;
-    const vids = collectVideos(f);
-    const vidHtml = vids.length ? `<div class="media-videos">${vids.map(renderVideoPlayer).join('')}</div>` : '';
-    return `
-  <article class="film-row" id="${esc(slug)}">
-    <div class="film-row__img"><img src="${esc(filmImg)}" alt="${esc(f[lang] || '')}" loading="lazy"></div>
-    <div><h2>${esc(f[lang] || '')}</h2><p>${esc(pick(f, 'desc', lang))}</p>${vidHtml}</div>
-  </article>`;
-  }).join('');
-  const body = `${pageHero(lang, t('films', lang))}
-<section class="section"><div class="container">
-  <div class="entry-content" style="margin-bottom:40px"><p>${esc(t('films_intro', lang))}</p></div>
-  <div class="film-list">${items}</div>
-</div></section>
-${ctaBand(lang)}`;
-  return layout(lang, { path: '/films/', section: 'films', title: t('films', lang), description: t('films_intro', lang), body });
-}
-
-function projectsPage(lang) {
-  const body = `${pageHero(lang, t('projects', lang))}
-<section class="section"><div class="container">
-  <div class="entry-content" style="margin-bottom:34px"><p>${esc(t('projects_intro', lang))}</p></div>
-  ${projects.length ? `<div class="grid grid--3">${projects.map((p) => projectCard(p, lang)).join('')}</div>` : `<p>${esc(t('no_posts', lang))}</p>`}
-</div></section>
-${ctaBand(lang)}`;
-  return layout(lang, { path: '/projects/', section: 'projects', title: t('projects', lang), description: t('projects_intro', lang), body });
-}
-
-function projectPage(p, lang) {
-  const title = pick(p, 'title', lang);
-  const facts = [
-    ['client', p.client],
-    ['film_type', pick(p, 'film_type', lang)],
-    ['area', p.area ? `${p.area} ${t('m2', lang)}` : ''],
-    ['year', p.year],
-  ].filter(([, v]) => v);
-  const others = projects.filter((x) => x !== p).slice(0, 3);
-  const gallery = p.gallery.length ? `<h2 style="margin-top:40px">${esc(t('gallery', lang))}</h2>
-<div class="gallery">${p.gallery.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(img(g, 800))}" alt="${esc(title)}" loading="lazy"></a>`).join('')}</div>` : '';
-  const videosBlock = (p._videos && p._videos.length)
-    ? `<h2 style="margin-top:40px">${esc(t('videos', lang))}</h2><div class="media-videos">${p._videos.map(renderVideoPlayer).join('')}</div>`
-    : '';
-  const body = `${pageHero(lang, title, [[t('projects', lang), '/projects/'], [title]])}
-<section class="section"><div class="container">
-  ${facts.length ? `<dl class="project-facts">${facts.map(([k, v]) => `<div><dt>${esc(t(k, lang))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-  ${p.image ? `<div class="project-cover"><img src="${esc(img(p.image, 1600))}" alt="${esc(title)}"></div>` : ''}
-  <div class="entry-content">${paragraphs(pick(p, 'description', lang))}</div>
-  ${videosBlock}
-  ${gallery}
-</div></section>
-${others.length ? `<section class="section section--alt"><div class="container">
-  <div class="section__head"><h2>${esc(t('other_projects', lang))}</h2><a class="btn btn--outline" href="${url(lang, '/projects/')}">${esc(t('all_projects', lang))}</a></div>
-  <div class="grid grid--3">${others.map((x) => projectCard(x, lang)).join('')}</div>
-</div></section>` : ''}`;
-  return layout(lang, {
-    path: `/projects/${p._slug}/`, section: 'projects', title,
-    description: pick(p, 'description', lang), image: p.image ? img(p.image, 1600) : '', body,
-  });
-}
-
-function newsPage(lang) {
-  const items = (site.news || []).map((n) => {
-    const nTitle = pick(n, 'title', lang) || (n.title && n.title[lang]) || '';
-    const nBody = n[`body_${lang}`] || n.body_ka || (n.body && n.body[lang]) || [];
-    const vids = collectVideos(n);
-    const imgHtml = n.image ? `<div class="news-card__img"><img src="${esc(img(n.image, 800))}" alt="${esc(nTitle)}" loading="lazy"></div>` : '';
-    const vidHtml = vids.length ? `<div class="media-videos">${vids.map(renderVideoPlayer).join('')}</div>` : '';
-    return `<article class="card" style="margin-bottom:22px">
-  <div class="post-meta">${esc(n.date || '')}</div>
-  <h2 style="font-size:1.4rem">${esc(nTitle)}</h2>
-  ${imgHtml}
-  <div class="entry-content">${nBody.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-  ${vidHtml}
-</article>`;
-  }).join('');
-  const body = `${pageHero(lang, t('news', lang))}
-<section class="section"><div class="container" style="max-width:860px">${items || `<p>${esc(t('no_posts', lang))}</p>`}</div></section>`;
-  return layout(lang, { path: '/news/', section: 'news', title: t('news', lang), description: t('news_intro', lang), body });
-}
-
-function contactPage(lang) {
-  const c = site.contact || {};
-  const addr = pick(c, 'address', lang);
-  const body = `${pageHero(lang, t('contact', lang))}
-<section class="section"><div class="container split" style="align-items:start">
-  <div>
-    <div class="entry-content"><p>${esc(t('contact_intro', lang))}</p></div>
-    <ul class="contact-list">
-      <li><strong>${esc(t('phone', lang))}</strong><a href="${telHref()}">${esc(c.phone || '')}</a></li>
-      <li><strong>${esc(t('email', lang))}</strong><a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a></li>
-      <li><strong>${esc(t('address', lang))}</strong><a href="${esc(c.map || '#')}" target="_blank" rel="noopener">${esc(addr)}</a></li>
-    </ul>
-  </div>
-  <iframe class="map-embed" loading="lazy" title="${esc(t('open_map', lang))}" src="https://www.google.com/maps?q=${encodeURIComponent(c.address_en || addr)}&output=embed"></iframe>
-</div></section>`;
-  return layout(lang, { path: '/contact/', section: 'contact', title: t('contact', lang), description: `${t('contact_intro', lang)} ${c.phone || ''}, ${c.email || ''}`, body });
-}
-
-function notFoundPage() {
-  const lang = 'ka';
-  const body = `<section class="section"><div class="container" style="text-align:center;max-width:640px">
-  <h1>404</h1><h2>${esc(t('not_found', 'ka'))} / ${esc(t('not_found', 'en'))}</h2>
-  <p>${esc(t('not_found_text', 'ka'))}</p>
-  <a class="btn btn--primary" href="/">${esc(t('home', 'ka'))}</a> <a class="btn btn--outline" href="/en/">Home</a>
-</div></section>`;
-  return layout(lang, { path: '/404/', title: '404', body }).replace('<head>', '<head>\n<meta name="robots" content="noindex">');
-}
-
-/* ---------------- build ---------------- */
-async function build() {
-  fs.rmSync(OUT, { recursive: true, force: true });
-  fs.mkdirSync(OUT, { recursive: true });
-
-  copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
-  copyDir(path.join(ROOT, 'images'), path.join(OUT, 'images'));
-  fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(OUT, 'assets/styles.css'));
-  fs.copyFileSync(path.join(__dirname, 'main.js'), path.join(OUT, 'assets/main.js'));
-  await makeThumbs();
-
-  const paths = ['/', '/services/', '/films/', '/projects/', '/news/', '/contact/'];
-  for (const lang of LANGS) {
-    const base = PREFIX[lang];
-    write(`${base}/index.html`, homePage(lang));
-    write(`${base}/services/index.html`, servicesPage(lang));
-    write(`${base}/films/index.html`, filmsPage(lang));
-    write(`${base}/projects/index.html`, projectsPage(lang));
-    write(`${base}/news/index.html`, newsPage(lang));
-    write(`${base}/contact/index.html`, contactPage(lang));
-    for (const p of projects) write(`${base}/projects/${p._slug}/index.html`, projectPage(p, lang));
-  }
-  write('404.html', notFoundPage());
-
-  const all = paths.concat(projects.map((p) => `/projects/${p._slug}/`));
-  const today = new Date().toISOString().slice(0, 10);
-  const entries = [];
-  for (const p of all) {
-    for (const lang of LANGS) {
-      entries.push(`  <url>
-    <loc>${abs(url(lang, p))}</loc>
-    <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="ka" href="${abs(url('ka', p))}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${abs(url('en', p))}"/>
-  </url>`);
-    }
-  }
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entries.join('\n')}
-</urlset>
-`);
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-
-  console.log(`Built ${projects.length} projects × ${LANGS.length} languages → dist/`);
-}
-
-build().catch((e) => { console.error(e); process.exit(1); });
+  const cta =
