@@ -216,7 +216,7 @@ function normalizeProjects() {
   const list = (Array.isArray(rawProjects) ? rawProjects : [])
     .map((p, i) => ({ ...p, _i: i }))
     .filter((p) => p && !p.hidden && (p.title_ka || p.title_en));
-  list.sort((a, b) => String(b.date || '9999').localeCompare(String(a.date || '9999')) || a._i - b._i);
+  // Preserve exact manual order from Pages CMS (drag & drop in content/projects.json)
   for (const p of list) {
     let s = slugify(p.slug) || slugify(p.title_en) || slugify(p.title_ka) || `project-${p._i + 1}`;
     const base = s;
