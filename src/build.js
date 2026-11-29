@@ -32,14 +32,18 @@ const parseJsonLenient = (filePath) => {
   }
   return JSON.parse(out);
 };
+
 const site = parseJsonLenient(path.join(ROOT, 'data/site.json'));
 const rawProjects = parseJsonLenient(path.join(ROOT, 'content/projects.json'));
 const ASSET_V = Date.now().toString(36);
 
 /* ---------------- helpers ---------------- */
 const esc = (s) => String(s == null ? '' : s)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
 
 const t = (key, lang) => {
   const s = site.strings || {};
@@ -55,9 +59,50 @@ const pick = (obj, base, lang) => {
   return v && String(v).trim() ? v : obj[`${base}_ka`] || obj[`${base}_en`] || '';
 };
 
+const formatInline = (s) => esc(s)
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+const renderRichText = (text) => {
+  const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let inList = false;
+  const closeList = () => {
+    if (inList) {
+      out.push('</ul>');
+      inList = false;
+    }
+  };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      closeList();
+      continue;
+    }
+    const bullet = line.match(/^[-*•]\s+(.*)$/);
+    if (bullet) {
+      if (!inList) {
+        out.push('<ul>');
+        inList = true;
+      }
+      out.push(`<li>${formatInline(bullet[1])}</li>`);
+      continue;
+    }
+    closeList();
+    const heading = line.match(/^#{1,3}\s+(.*)$/);
+    if (heading) {
+      out.push(`<h3>${formatInline(heading[1])}</h3>`);
+      continue;
+    }
+    out.push(`<p>${formatInline(line)}</p>`);
+  }
+  closeList();
+  return out.join('\n');
+};
+
 const paragraphs = (text) => String(text || '')
   .split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean)
-  .map((p) => `<p>${esc(p)}</p>`).join('\n');
+  .map((p) => `<p>${formatInline(p)}</p>`).join('\n');
 
 const trimWords = (s, n) => {
   const w = String(s || '').replace(/\s+/g, ' ').trim().split(' ');
@@ -65,7 +110,7 @@ const trimWords = (s, n) => {
 };
 
 const slugify = (s) => String(s || '').toLowerCase()
-  .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+  .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 const url = (lang, p) => `${PREFIX[lang]}${p}`;
@@ -156,9 +201,7 @@ async function makeThumbs() {
   for (const f of (site.films || [])) {
     if (f.image) wanted.add(f.image);
   }
-  for (const n of (site.news || [])) {
-    if (n.image) wanted.add(n.image);
-  }
+  if (site.services_section && site.services_section.image) wanted.add(site.services_section.image);
   for (const src of wanted) {
     if (!/^\/images\//.test(src) || !/\.(jpe?g|png|webp)$/i.test(src)) continue;
     const input = path.join(ROOT, decodeURIComponent(src));
@@ -177,10 +220,17 @@ async function makeThumbs() {
 const img = (src, w = 800) => thumbs.get(`${src}|${w}`) || src;
 
 /* ---------------- layout ---------------- */
-const NAV = [
-  ['services', '/services/'],
+const HEADER_NAV = [
   ['films', '/films/'],
   ['projects', '/projects/'],
+  ['services', '/services/'],
+];
+
+const FOOTER_PAGES = [
+  ['home', '/'],
+  ['films', '/films/'],
+  ['projects', '/projects/'],
+  ['services', '/services/'],
   ['news', '/news/'],
   ['contact', '/contact/'],
 ];
@@ -193,7 +243,7 @@ function layout(lang, o) {
   const title = o.title ? `${o.title} — GIC` : `GIC — ${heroTitle}`;
   const desc = trimWords(o.description || heroDesc, 30);
   const ogImage = abs(o.image || (site.hero && site.hero.image) || '/assets/hero.jpg');
-  const navItems = NAV.map(([k, p]) =>
+  const navItems = HEADER_NAV.map(([k, p]) =>
     `<li class="${o.section === k ? 'is-current' : ''}"><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('');
   const langSwitch = LANGS.map((l) =>
     `<li class="${l === lang ? 'is-active' : ''}"><a href="${url(l, o.path)}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a></li>`).join('');
@@ -239,7 +289,7 @@ ${o.head || ''}
     <a class="site-logo" href="${url(lang, '/')}" rel="home"><img src="/assets/logo-gic.png" alt="GIC — Georgian Import Company" width="200" height="111"></a>
     <nav class="main-nav" id="main-nav" aria-label="${esc(t('menu', lang))}"><ul>${navItems}</ul></nav>
     <div class="header-tools">
-      <a class="header-phone" href="${telHref()}">${esc(c.phone || '')}</a>
+      <a class="header-phone header-phone--blue" href="${telHref()}">${esc(c.phone || '')}</a>
       <ul class="lang-switch">${langSwitch}</ul>
       <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="${esc(t('menu', lang))}"><span></span><span></span><span></span></button>
     </div>
@@ -257,7 +307,7 @@ ${o.body}
       </div>
       <div>
         <h4>${esc(t('pages', lang))}</h4>
-        <ul>${NAV.map(([k, p]) => `<li><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('')}</ul>
+        <ul>${FOOTER_PAGES.map(([k, p]) => `<li><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('')}</ul>
       </div>
       <div>
         <h4>${esc(t('contact', lang))}</h4>
@@ -324,16 +374,48 @@ function ctaBand(lang) {
 </div></div></section>`;
 }
 
-function filmCard(f, lang) {
-  const slug = f.slug || '';
-  const filmImg = f.image ? img(f.image, 800) : `/assets/film-${slug}.jpg`;
-  const cover = ['smart', 'energy', 'antitheft'].includes(slug) ? '' : ' film-card__img--contain';
-  const videos = collectVideos(f);
-  const videoBadge = videos.length ? `<span class="badge-video">${lang === 'ka' ? 'ვიდეო' : 'Video'}</span>` : '';
-  return `<a class="card film-card" href="${url(lang, `/films/#${slug}`)}">
-  <div class="film-card__img${cover}"><img src="${esc(filmImg)}" alt="${esc(pick(f, '', lang) || f[lang] || '')}" loading="lazy">${videoBadge}</div>
-  <div class="film-card__body"><h3>${esc(f[lang] || '')}</h3><p>${esc(pick(f, 'desc', lang))}</p></div>
-</a>`;
+function renderFilmsGridAndModals(lang) {
+  const films = site.films || [];
+  const btnLabel = t('read_more', lang);
+  const cards = [];
+  const modals = [];
+
+  films.forEach((f, idx) => {
+    const slug = f.slug || `film-${idx}`;
+    const filmTitle = f[lang] || f.ka || f.en || '';
+    const shortDesc = pick(f, 'desc', lang);
+    const fullDetails = pick(f, 'details', lang) || shortDesc;
+    const rawImg = f.image || `/assets/film-${slug}.jpg`;
+    const filmImg = img(rawImg, 800);
+    const cover = ['smart', 'energy', 'antitheft'].includes(slug) ? '' : ' film-card__img--contain';
+    const videos = collectVideos(f);
+    const videoBadge = videos.length ? `<span class="badge-video">${lang === 'ka' ? 'ვიდეო' : 'Video'}</span>` : '';
+    const vidHtml = videos.length ? `<div class="media-videos">${videos.map(renderVideoPlayer).join('')}</div>` : '';
+    const modalId = `film-modal-${lang}-${slug}-${idx}`;
+
+    cards.push(`<article class="card film-card" id="${esc(slug)}">
+  <div class="film-card__img${cover}"><img src="${esc(filmImg)}" alt="${esc(filmTitle)}" loading="lazy">${videoBadge}</div>
+  <div class="film-card__body">
+    <h3>${esc(filmTitle)}</h3>
+    <p>${esc(shortDesc)}</p>
+    <div class="film-card__actions">
+      <button type="button" class="btn btn--outline" data-film-modal-open="${esc(modalId)}">${esc(btnLabel)}</button>
+    </div>
+  </div>
+</article>`);
+
+    modals.push(`<div class="film-modal" id="${esc(modalId)}" hidden role="dialog" aria-modal="true" aria-labelledby="${esc(modalId)}-title">
+  <div class="film-modal__dialog">
+    <button type="button" class="film-modal__close" data-film-modal-close aria-label="Close">×</button>
+    ${rawImg ? `<div class="film-modal__media"><img src="${esc(filmImg)}" alt="${esc(filmTitle)}" loading="lazy"></div>` : ''}
+    <h2 id="${esc(modalId)}-title">${esc(filmTitle)}</h2>
+    <div class="entry-content film-modal__body">${renderRichText(fullDetails)}</div>
+    ${vidHtml}
+  </div>
+</div>`);
+  });
+
+  return `<div class="grid grid--3">${cards.join('')}</div>\n${modals.join('\n')}`;
 }
 
 /* ---------------- pages ---------------- */
@@ -341,6 +423,7 @@ function homePage(lang) {
   const c = site.contact || {};
   const h = site.hero || {};
   const ab = site.about || {};
+  const srvSec = site.services_section || {};
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -357,10 +440,10 @@ function homePage(lang) {
     sameAs: [c.facebook, c.instagram, c.linkedin].filter(Boolean),
   };
   const latest = projects.slice(0, 6);
-  const projCount = (h.projects_count_override && String(h.projects_count_override).trim()) || `${projects.length}+`;
-  const countries = (ab[`countries_${lang}`] || ab.countries_ka || []);
   const aboutParas = (ab[`paragraphs_${lang}`] || ab.paragraphs_ka || []);
   const heroVideos = collectVideos(h);
+  const partnerPhoto = ab.partner_image || '';
+  const servicePhoto = srvSec.image || '';
 
   const body = `
 <section class="hero hero--image" style="background-image:url('${esc(h.image || '/assets/hero.jpg')}')">
@@ -373,11 +456,6 @@ function homePage(lang) {
       <a class="btn btn--ghost" href="${url(lang, '/projects/')}">${esc(pick(h, 'cta_secondary', lang))}</a>
     </div>
     ${heroVideos.length ? `<div class="hero__media">${renderVideoPlayer(heroVideos[0])}</div>` : ''}
-    <div class="hero__stats">
-      <div><strong>${esc(h.founded_year || '2013')}</strong><span>${esc(t('stat_year', lang))}</span></div>
-      <div><strong>${esc(projCount)}</strong><span>${esc(t('stat_projects', lang))}</span></div>
-      <div><strong>${countries.length}</strong><span>${esc(t('stat_countries', lang))}</span></div>
-    </div>
   </div></div>
 </section>
 
@@ -387,22 +465,14 @@ function homePage(lang) {
     <h2>${esc(pick(ab, 'title', lang))}</h2>
     <div class="entry-content">${aboutParas.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
   </div>
-  <div class="card">
-    <h3>${esc(t('brands_label', lang))}</h3>
-    <div class="chips">${countries.map((co) => `<span class="chip">${esc(co)}</span>`).join('')}</div>
-    <div class="badges">
-      ${ab.badge_1 ? `<img src="${esc(ab.badge_1)}" alt="Official partner — HAVERKAMP GmbH network" loading="lazy">` : ''}
-      ${ab.badge_2 ? `<img src="${esc(ab.badge_2)}" alt="PROFILON® Partner of HAVERKAMP GmbH" loading="lazy" style="max-height:70px">` : ''}
-    </div>
-  </div>
+  ${partnerPhoto ? `<div class="about-partner-photo"><img src="${esc(img(partnerPhoto, 800))}" alt="${esc(pick(ab, 'title', lang) || 'Official Partner')}" loading="lazy"></div>` : ''}
 </div></section>
 
 <section class="section section--alt"><div class="container">
   <div class="section__head">
     <div><span class="eyebrow">${esc(t('films_eyebrow', lang))}</span><h2>${esc(t('films_title', lang))}</h2></div>
-    <a class="btn btn--outline" href="${url(lang, '/films/')}">${esc(t('read_more', lang))}</a>
   </div>
-  <div class="grid grid--3">${(site.films || []).map((f) => filmCard(f, lang)).join('')}</div>
+  ${renderFilmsGridAndModals(lang)}
 </div></section>
 
 ${latest.length ? `<section class="section"><div class="container">
@@ -413,13 +483,13 @@ ${latest.length ? `<section class="section"><div class="container">
   <div class="grid grid--3">${latest.map((p) => projectCard(p, lang)).join('')}</div>
 </div></section>` : ''}
 
-<section class="section section--alt"><div class="container split">
+<section class="section section--alt"><div class="container split" style="align-items:center">
+  ${servicePhoto ? `<div class="services-side-photo"><img src="${esc(img(servicePhoto, 800))}" alt="${esc(t('services_title', lang))}" loading="lazy"></div>` : '<div></div>'}
   <div>
     <span class="eyebrow">${esc(t('services_eyebrow', lang))}</span>
     <h2>${esc(t('services_title', lang))}</h2>
-    <a class="btn btn--outline" href="${url(lang, '/services/')}">${esc(t('read_more', lang))}</a>
+    <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
   </div>
-  <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
 </div></section>
 
 <section class="section" style="padding-bottom:40px"><div class="container">
@@ -428,7 +498,11 @@ ${latest.length ? `<section class="section"><div class="container">
     const slug = Array.isArray(b) ? b[0] : (b.slug || '');
     const name = Array.isArray(b) ? b[1] : (b.name || '');
     const logo = Array.isArray(b) ? `/assets/brand-${b[0]}.png` : (b.logo || `/assets/brand-${slug}.png`);
-    return `<div class="brands__item"><img src="${esc(logo)}" alt="${esc(name)}" loading="lazy"></div>`;
+    const country = Array.isArray(b) ? '' : pick(b, 'country', lang);
+    return `<div class="brands__item">
+      <img src="${esc(logo)}" alt="${esc(name)}" loading="lazy">
+      ${country ? `<span class="brands__country">${esc(country)}</span>` : ''}
+    </div>`;
   }).join('')}</div>
 </div></section>
 
@@ -440,31 +514,25 @@ ${ctaBand(lang)}`;
 }
 
 function servicesPage(lang) {
+  const srvSec = site.services_section || {};
+  const servicePhoto = srvSec.image || '';
   const body = `${pageHero(lang, t('services', lang))}
-<section class="section"><div class="container split" style="align-items:start">
-  <div class="entry-content"><p>${esc(t('services_intro', lang))}</p></div>
-  <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
+<section class="section"><div class="container split" style="align-items:center">
+  ${servicePhoto ? `<div class="services-side-photo"><img src="${esc(img(servicePhoto, 800))}" alt="${esc(t('services', lang))}" loading="lazy"></div>` : `<div class="entry-content"><p>${esc(t('services_intro', lang))}</p></div>`}
+  <div>
+    ${servicePhoto && t('services_intro', lang) ? `<div class="entry-content" style="margin-bottom:20px"><p>${esc(t('services_intro', lang))}</p></div>` : ''}
+    <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
+  </div>
 </div></section>
 ${ctaBand(lang)}`;
   return layout(lang, { path: '/services/', section: 'services', title: t('services', lang), description: t('services_intro', lang), body });
 }
 
 function filmsPage(lang) {
-  const items = (site.films || []).map((f) => {
-    const slug = f.slug || '';
-    const filmImg = f.image ? img(f.image, 800) : `/assets/film-${slug}.jpg`;
-    const vids = collectVideos(f);
-    const vidHtml = vids.length ? `<div class="media-videos">${vids.map(renderVideoPlayer).join('')}</div>` : '';
-    return `
-  <article class="film-row" id="${esc(slug)}">
-    <div class="film-row__img"><img src="${esc(filmImg)}" alt="${esc(f[lang] || '')}" loading="lazy"></div>
-    <div><h2>${esc(f[lang] || '')}</h2><p>${esc(pick(f, 'desc', lang))}</p>${vidHtml}</div>
-  </article>`;
-  }).join('');
   const body = `${pageHero(lang, t('films', lang))}
 <section class="section"><div class="container">
   <div class="entry-content" style="margin-bottom:40px"><p>${esc(t('films_intro', lang))}</p></div>
-  <div class="film-list">${items}</div>
+  ${renderFilmsGridAndModals(lang)}
 </div></section>
 ${ctaBand(lang)}`;
   return layout(lang, { path: '/films/', section: 'films', title: t('films', lang), description: t('films_intro', lang), body });
@@ -517,13 +585,15 @@ function newsPage(lang) {
     const nTitle = pick(n, 'title', lang) || (n.title && n.title[lang]) || '';
     const nBody = n[`body_${lang}`] || n.body_ka || (n.body && n.body[lang]) || [];
     const vids = collectVideos(n);
-    const imgHtml = n.image ? `<div class="news-card__img"><img src="${esc(img(n.image, 800))}" alt="${esc(nTitle)}" loading="lazy"></div>` : '';
+    const imgHtml = n.image
+      ? `<div class="news-card__img news-card__img--natural"><a href="${esc(n.image)}" target="_blank" rel="noopener"><img src="${esc(n.image)}" alt="${esc(nTitle)}" loading="lazy"></a></div>`
+      : '';
     const vidHtml = vids.length ? `<div class="media-videos">${vids.map(renderVideoPlayer).join('')}</div>` : '';
-    return `<article class="card" style="margin-bottom:22px">
-  <div class="post-meta">${esc(n.date || '')}</div>
+    return `<article class="card" style="margin-bottom:26px">
+  ${n.date ? `<div class="post-meta">${esc(n.date)}</div>` : ''}
   <h2 style="font-size:1.4rem">${esc(nTitle)}</h2>
+  <div class="entry-content">${(Array.isArray(nBody) ? nBody : [nBody]).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
   ${imgHtml}
-  <div class="entry-content">${nBody.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
   ${vidHtml}
 </article>`;
   }).join('');

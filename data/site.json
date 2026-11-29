@@ -11,6 +11,8 @@
     "cta_secondary_ka": "ნახეთ პროექტები",
     "cta_secondary_en": "View projects",
     "image": "/assets/hero.jpg",
+    "video_file": "",
+    "video_url": "",
     "founded_year": "2013"
   },
   "about": {
@@ -28,7 +30,10 @@
       "The company provides both product import and installation by specially trained, certified technicians.",
       "Since 2022, MEP systems engineering and installation have been added to the company's activities."
     ],
-    "partner_image": "/assets/haverkamp-partner.png"
+    "partner_image": "/assets/badge-opalfilm-partner.png"
+  },
+  "services_section": {
+    "image": "/images/axis-business-center.jpg"
   },
   "films": [
     {
@@ -39,7 +44,9 @@
       "desc_ka": "ელექტრო ფირი, რომელიც ღილაკით ან პულტით გამჭვირვალედან გაუმჭვირვალეზე გადადის. იდეალურია საკონფერენციო ოთახებისა და ოფისის ტიხრებისთვის.",
       "desc_en": "Electric film that switches between transparent and opaque via a button or remote control. Ideal for conference rooms and office partitions.",
       "details_ka": "**გადასართავი ფირი, პრივატულობის დასაცავად.**\n\nHAVERKAMP ClickFilm® ფანჯრის ფირია, რომელსაც შეუძლია უცებ გადააქციოს გაუმჭვირვალე ფანჯრები და შემინვა გამჭვირვალე ზედაპირად, ღილაკზე შეხებით. ეს გადასართავი ფრი გამოდგება ყველა ბრტყელზედაპირიანი მინისთვის და ბევრჯერ უფრო ხარჯთეფექტიანია, ვიდრე ელექტროქრომული მინა.\n\n**HAVERKAMP ClickFilm ®**\n\nღილაკზე შეხებით, თეთრი გაუმჭვირვალე მინა (პრივატულობის დამცავი) გამჭვირვალე გახდება. ეს ბევრნაირად გამოყენების საშუალებას იძლევა, ბინაში, მაგალითად, სააბაზანოში, საძინებელში ან სასტუმრო ოთახში, ასევე ოფისებსა და საკონფერენციო დარბაზებში, შეხვედრებზე მეტი პრივატულობისთვის, ის ასევე გამოდგება საზოგადოებრივი კვების ობიექტებისა და ლაბორატორიებისთვის.\n\n**ტექნიკური მახასიათებლები**\nთხევადკრისტალური ფირის ერთ-ერთი უპირატესობაა, რომ ის ძალზე ცოტა ელექტროენერგიას მოიხმარს. დენი მიეწოდება 65-ვოლტიანი ტრანსფორმატორიდან (დაშვება+/- 5%). როგორც კი ჩაირთვება დაბალი ძაბვა, დისტანციური მართვის პულტით, ფირი გამჭვირვალე ხდება. დენის გამორთვისთანავე აღდგება გაუმჭვირვალე პრივატულობის დაცვა.\n\nHAVERKAMP ClickFilm® შექმნილია იმისათვის, რომ გაიზომოს HAVERKAMP მიერ და დამონტაჟდეს ტრენირებული სპეციალისტების მიერ (ელექტრონული კომპონენტების შეერთების გარდა). ალტერნატიულად, ფირი ასევე ხელმისაწვდომია როგორც მზა პროდუქტი, ტრანსფორმატორით, კაბელებით და დისტანციური მართვის პულტით.\n\nHAVERKAMP ClickFilm® ატარებს 1%-ზე ნაკლებ ულტრაიისფერ გამოსხივებას (300-380 ნმ). ფირი ყოველთვის უნდა გასუფთავდეს HAVERKAMP მიერ რეკომენდებული საწმენდი საშუალებებით.\n\n**HAVERKAMP ClickFilm® გამოყენება პროექტორისთვის ზედაპირის სახით**\nთეთრი ფერის წყალობით, ფირი ასევე იდეალურია, როგორც საპროექტორო ზედაპირი, ფოტოგრაფებისთვის, ასევე სხვა პროექტირებული მედიისთვის, საკონფერენციო და საპრეზენტაციო ოთახებში.\n\n**მახასიათებლები ერთი შეხედვით:**\n- ხელმისაწვდომია თეთრი ფერის გადასართავი ფირი\n- ჩვეულებრივ გაუმჭვირვალე, ჩართვისას ფირი გამჭვირვალე ხდება\n- გამოსადეგია როგორც საყოფაცხოვრებო, ასევე საოფისე გამოყენებისთვის\n- გამოდგება ყველა სახის მინის ბრტყელი ზედაპირის მოდერნიზაციისთვის\n- მოიხმარს ძალზე ცოტა ელექტროენერგიას\n- აუცილებელია HAVERKAMP ClickFilm® ჩართვა/გამორთვა, 72 საათში ერთხელ, ხანგრძლივი ექსპლუატაციისთვის\n- სწრაფად მონტაჟდება\n- პრივატულობის სწრაფად შესაქმნელად",
-      "details_en": "**Switchable film for privacy protection.**\n\nHAVERKAMP ClickFilm® is a window film that can instantly turn opaque windows and glazing into a transparent surface at the touch of a button. This switchable film is suitable for all flat glass surfaces and is much more cost-effective than electrochromic glass.\n\n**HAVERKAMP ClickFilm ®**\n\nAt the touch of a button, the white opaque film (privacy protection) becomes transparent. This allows versatile use at home, for example in a bathroom, bedroom or living room, as well as in offices and conference rooms for greater privacy during meetings; it is also suitable for catering facilities and laboratories.\n\n**Technical specifications**\nOne of the advantages of the liquid crystal film is that it consumes very little electricity. Power is supplied from a 65-volt transformer (tolerance +/- 5%). As soon as low voltage is switched on via the remote control, the film becomes transparent. As soon as power is switched off, opaque privacy protection is restored.\n\nHAVERKAMP ClickFilm® is designed to be measured by HAVERKAMP and installed by trained specialists (excluding connection of electronic components). Alternatively, the film is also available as a ready-to-use product with a transformer, cables and remote control.\n\nHAVERKAMP ClickFilm® transmits less than 1% ultraviolet radiation (300–380 nm). The film must always be cleaned with cleaning agents recommended by HAVERKAMP.\n\n**Using HAVERKAMP ClickFilm® as a projection surface**\nThanks to its white color, the film is also ideal as a projection surface for photographers as well as other projected media in conference and presentation rooms.\n\n**Features at a glance:**\n- Available as a white switchable film\n- Normally opaque, the film becomes transparent when switched on\n- Suitable for both residential and office use\n- Suitable for retrofitting flat surfaces of all types of glass\n- Consumes very little electricity\n- HAVERKAMP ClickFilm® must be switched on/off once every 72 hours for long service life\n- Quick to install\n- For quickly creating privacy"
+      "details_en": "**Switchable film for privacy protection.**\n\nHAVERKAMP ClickFilm® is a window film that can instantly turn opaque windows and glazing into a transparent surface at the touch of a button. This switchable film is suitable for all flat glass surfaces and is much more cost-effective than electrochromic glass.\n\n**HAVERKAMP ClickFilm ®**\n\nAt the touch of a button, the white opaque film (privacy protection) becomes transparent. This allows versatile use at home, for example in a bathroom, bedroom or living room, as well as in offices and conference rooms for greater privacy during meetings; it is also suitable for catering facilities and laboratories.\n\n**Technical specifications**\nOne of the advantages of the liquid crystal film is that it consumes very little electricity. Power is supplied from a 65-volt transformer (tolerance +/- 5%). As soon as low voltage is switched on via the remote control, the film becomes transparent. As soon as power is switched off, opaque privacy protection is restored.\n\nHAVERKAMP ClickFilm® is designed to be measured by HAVERKAMP and installed by trained specialists (excluding connection of electronic components). Alternatively, the film is also available as a ready-to-use product with a transformer, cables and remote control.\n\nHAVERKAMP ClickFilm® transmits less than 1% ultraviolet radiation (300–380 nm). The film must always be cleaned with cleaning agents recommended by HAVERKAMP.\n\n**Using HAVERKAMP ClickFilm® as a projection surface**\nThanks to its white color, the film is also ideal as a projection surface for photographers as well as other projected media in conference and presentation rooms.\n\n**Features at a glance:**\n- Available as a white switchable film\n- Normally opaque, the film becomes transparent when switched on\n- Suitable for both residential and office use\n- Suitable for retrofitting flat surfaces of all types of glass\n- Consumes very little electricity\n- HAVERKAMP ClickFilm® must be switched on/off once every 72 hours for long service life\n- Quick to install\n- For quickly creating privacy",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "energy",
@@ -49,7 +56,9 @@
       "desc_ka": "ამცირებს ზამთარში სითბოს დანაკარგს და ზაფხულში გადახურებას — ნაკლები ხარჯი გათბობასა და გაგრილებაზე.",
       "desc_en": "Reduces heat loss in winter and overheating in summer — lower heating and cooling costs.",
       "details_ka": "**გადასაკრავი ფირი, ენერგოეფექტურობისთვის.**\n\n**The #glassoptimizer**\n- ინოვაციური ფირები\n- უნიკალური პროდუქციის ასორტიმენტი\n- წარმოების უახლესი მეთოდები\n- ყველაზე თანამედროვე წარმოების ტექნიკა\n\n**HAVERKAMP ენერგოდამზოგავი ფირები**\n\n**ერთი შეხედვით**\n- როგორც საიზოლაციო, ასევე სითბოს ამრეკლავი\n- სწრაფი და ხარჯთეფექტიანი გადაწყვეტა, მოდერნიზაციისთვის\n- ხელმისაწვდომია ფანჯრის ფირის და შრეთა შორის ფირის სახით\n- საიზოლაციო ფირი - სითბოს დანაკარგის შემცირება ზამთარში, 15%-მდე, შემინვის და გარეშე ფაქტორების მიხედვით\n- უკაწრავი ზედაპირი: გამძლეობა და წმენდის ოპტიმალური შესაძლებლობა\n- ჰაერის კონდიცირების სისტემის დატვირთბის შემცირება, გაგრილებისას\n- ენერგიის დანახარჯების შემცირება\n- შენობის ნახშირბადის კვალის შემცირება\n- ულტრაიისფერი გამოსხივებისგან დაცვა - ობიექტების, საქონლის და ექსპონატების გახუნების შენელება\n\nHAVERKAMP ენერგოდამზოგავ ფანჯრის ფირებს შეუძლია ისეთივე საიზოლაციო მახასიათებლების მიღწევა, როგორც ენერგოდამზოგავ მინას, მხოლოდ ფასის ნაწილად. ზამთარში მას შეუძლია 15% შეამციროს სითბოს დანაკარგი, შემინვის და გარეშე ფაქტორებისგან დამოკიდებულებით.\n\nHAVERKAMP ენერგოდამზოგავი ფირები არამარტო აუმჯობესებს იზოლაციას ზამთრის ცივ თვეებში, არამედ ასევე ამცირებს მზის სითბოს დაგროვებას მინიდან, ზაფხულში. გათბობის და გაგრილების სისტემების შემცირებული საჭიროებები ასევე ამცირებს ელექტროენერგიის ხარჯებს.\n\n**HAVERKAMP e-კალკულატორი**\n**უბრალოდ გამოითვალეთ მინის და ფირის კომბინაცია**\nჩვენი HAVERKAMP® e-კალკულატორით ჩვენ გამოვითვლით შემინვის ტექნიკური მახასიათებლების ცვლილებას, რაც მიიღწევა ფირის მეშვეობით. ასევე, მოთხოვნით, ხელმისაწვდომია თერმული ძაბვის ანალიზიც.",
-      "details_en": "**Retrofit film for energy efficiency.**\n\n**The #glassoptimizer**\n- Innovative films\n- Unique product range\n- Latest manufacturing methods\n- Most modern production technology\n\n**HAVERKAMP Energy-Saving Films**\n\n**At a glance**\n- Both insulating and heat-reflective\n- Fast and cost-effective solution for modernization / retrofitting\n- Available as window film and interlayer film\n- Insulating film – heat loss reduction in winter of up to 15%, depending on glazing and external factors\n- Scratch-resistant surface: durability and optimal cleanability\n- Reduced load on air-conditioning systems during cooling\n- Reduction of energy costs\n- Reduction of the building's carbon footprint\n- Protection against ultraviolet radiation – slowing down the fading of objects, goods and exhibits\n\nHAVERKAMP energy-saving window films can achieve insulating performance comparable to energy-saving glass, at only a fraction of the cost. In winter, it can reduce heat loss by 15%, depending on glazing and external factors.\n\nHAVERKAMP energy-saving films not only improve insulation during cold winter months, but also reduce solar heat gain through glass in summer. Reduced heating and cooling system requirements also lower electricity costs.\n\n**HAVERKAMP e-calculator**\n**Simply calculate the combination of glass and film**\nWith our HAVERKAMP® e-calculator we calculate the change in technical glazing parameters achieved through the film. Thermal stress analysis is also available on request."
+      "details_en": "**Retrofit film for energy efficiency.**\n\n**The #glassoptimizer**\n- Innovative films\n- Unique product range\n- Latest manufacturing methods\n- Most modern production technology\n\n**HAVERKAMP Energy-Saving Films**\n\n**At a glance**\n- Both insulating and heat-reflective\n- Fast and cost-effective solution for modernization / retrofitting\n- Available as window film and interlayer film\n- Insulating film – heat loss reduction in winter of up to 15%, depending on glazing and external factors\n- Scratch-resistant surface: durability and optimal cleanability\n- Reduced load on air-conditioning systems during cooling\n- Reduction of energy costs\n- Reduction of the building's carbon footprint\n- Protection against ultraviolet radiation – slowing down the fading of objects, goods and exhibits\n\nHAVERKAMP energy-saving window films can achieve insulating performance comparable to energy-saving glass, at only a fraction of the cost. In winter, it can reduce heat loss by 15%, depending on glazing and external factors.\n\nHAVERKAMP energy-saving films not only improve insulation during cold winter months, but also reduce solar heat gain through glass in summer. Reduced heating and cooling system requirements also lower electricity costs.\n\n**HAVERKAMP e-calculator**\n**Simply calculate the combination of glass and film**\nWith our HAVERKAMP® e-calculator we calculate the change in technical glazing parameters achieved through the film. Thermal stress analysis is also available on request.",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "antitheft",
@@ -59,17 +68,21 @@
       "desc_ka": "ამაგრებს მინას და ართულებს მის გატეხვას და შეღწევას.",
       "desc_en": "Reinforces glass and makes breakage and intrusion significantly harder.",
       "details_ka": "**ძარცვისგან დაცვიდან აფეთქების მიმართ გამძლეობამდე!**\n\nHAVERKAMP უსაფრთხოების ფირები უზრუნველყოფს მინის გაცილებით უფრო მაღალ გამძლეობას დარტყმის და შეჭრის მიმართ. HAVERKAMP PROFILON® ფირები აღიარებულია და განიხილება მსოფლიოს ყველაზე მტკიცე ფირებს შორის, როგორც ძარცვის საწინააღმდეგოდ, ასევე აფეთქებისგან დაცვის თვალსაზრისით, რაც დასტურდება Materialprüfungsamt სერტიფიკატით.\n\n**HAVERKAMP PROFILON**\n\n**უპირატესობები:**\n- მაღალეფექტიანი\n- ვიზუალურად შეუმჩნეველი\n- როგორც ახალი შენობების, ასევე მოდერნიზაციისთვის\n- სწრაფად მონტაჟდება\nPROFILON® პროდუქციის ასორტიმენტში თითქმის ყველა ფირი ასევე უზრუნველყოფს მზისგან ან/და ულტრაიისფერი გამოსხივებისგან დაცვას.\n\n**PROFILON® AX A1**\nშეჭრისგან დაცვა, სამრეწველო, კომერციული და საცხოვრებელი ფართისთვის — გამძლეობის კლასები: A1 (DIN 52 290) და P2A (EN 356, UL 972).\n\n**PROFILON® P3A**\nერთ-ერთი ყველაზე გამძლე ფირი მსოფლიოში — გამძლეობის კლასი P3A (DIN EN 356 A), დადასტურებული Materialprüfungsamt-ის მიერ.\n\n**PROFILON® ER 1**\nდაცვა აფეთქების ზემოქმედებისგან — DIN EN 13541 სტანდარტი.\n\n**PROFILON® P4A**\nჩვენი ყველაზე გამძლე უსაფრთხოების ფირი — გამძლეობის კლასი P4A, დადასტურებული TÜV Rheinland-ის მიერ.\n\n**PROFILON® Laser**\nსპეციალიზებული ფირი ლაზერის მეშვეობით ჯაშუშური თავდასხმებისგან დასაცავად.\n\n**PROFILON® ALARM A1**\nდამცავი ფირი განგაშის ფუნქციით (VdS).\n\n**PROFILON® AntiSpy**\nდაცვა ჯაშუშობის და მონაცემების ბოროტად გამოყენების წინააღმდეგ.",
-      "details_en": "**From burglary protection to blast resistance!**\n\nHAVERKAMP security films provide glass with much higher resistance to impact and intrusion. HAVERKAMP PROFILON® films are recognized and considered among the toughest films in the world, both for anti-burglary and blast protection, as confirmed by Materialprüfungsamt certification.\n\n**HAVERKAMP PROFILON**\n\n**Advantages:**\n- High-performing\n- Visually inconspicuous\n- For both new buildings and retrofitting\n- Quick to install\nAlmost all films in the PROFILON® product range also provide protection against solar and/or ultraviolet radiation.\n\n**PROFILON® AX A1**\nIntrusion protection for industrial, commercial and residential spaces — resistance classes A1 (DIN 52 290) and P2A (EN 356, UL 972).\n\n**PROFILON® P3A**\nOne of the most durable films in the world — resistance class P3A (DIN EN 356 A), certified by Materialprüfungsamt.\n\n**PROFILON® ER 1**\nProtection against blast impact — DIN EN 13541 standard.\n\n**PROFILON® P4A**\nOur most durable security film — resistance class P4A, certified by TÜV Rheinland.\n\n**PROFILON® Laser**\nSpecialized film to protect against laser espionage attacks.\n\n**PROFILON® ALARM A1**\nProtective film with alarm function (VdS).\n\n**PROFILON® AntiSpy**\nProtection against espionage and data misuse."
+      "details_en": "**From burglary protection to blast resistance!**\n\nHAVERKAMP security films provide glass with much higher resistance to impact and intrusion. HAVERKAMP PROFILON® films are recognized and considered among the toughest films in the world, both for anti-burglary and blast protection, as confirmed by Materialprüfungsamt certification.\n\n**HAVERKAMP PROFILON**\n\n**Advantages:**\n- High-performing\n- Visually inconspicuous\n- For both new buildings and retrofitting\n- Quick to install\nAlmost all films in the PROFILON® product range also provide protection against solar and/or ultraviolet radiation.\n\n**PROFILON® AX A1**\nIntrusion protection for industrial, commercial and residential spaces — resistance classes A1 (DIN 52 290) and P2A (EN 356, UL 972).\n\n**PROFILON® P3A**\nOne of the most durable films in the world — resistance class P3A (DIN EN 356 A), certified by Materialprüfungsamt.\n\n**PROFILON® ER 1**\nProtection against blast impact — DIN EN 13541 standard.\n\n**PROFILON® P4A**\nOur most durable security film — resistance class P4A, certified by TÜV Rheinland.\n\n**PROFILON® Laser**\nSpecialized film to protect against laser espionage attacks.\n\n**PROFILON® ALARM A1**\nProtective film with alarm function (VdS).\n\n**PROFILON® AntiSpy**\nProtection against espionage and data misuse.",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "anti-shatter",
       "ka": "OPALFILM® მსხვრევის საწინააღმდეგო ფირები",
       "en": "OPALFILM® Anti-shatter films",
-      "image": "/assets/film-antitheft.jpg",
+      "image": "/assets/film-shatter.jpg",
       "desc_ka": "ასტაბილებს ფანჯრის მინას და დამსხვრევის შემთხვევაში გამორიცხავს ნამსხვრევების გაფანტვას (115µ–230µ).",
       "desc_en": "Stabilizes window glass and prevents splinters from scattering upon breakage (115µ–230µ).",
       "details_ka": "**მსხვრევის საწინააღმდეგო ფირები**\n\nმსხვრევის საწინააღმდეგო ფირები ასტაბილებს ფანჯრის მინას და დამსხვრევის შემთხვევაში გამორიცხავს ნამსხვრევების გაფანტვას. 115μ - 230μ სისქის პოლიესტერის ფირი შუშას ლამინირებული ფურცლოვანი მინის (LSG) ანალოგიურ თვისებებს ანიჭებს და ამდენად მტვრევის მიმართ მაღალი გამძლეობით ხასიათდება. იმ შემთხვევაშიც კი, თუ თავად მინა დაიმსხვრევა, ფირი ნამსხვრევებს გაფანტვის საშუალებას არ მისცემს. გერმანიის, რაინ-ჩრდილოეთ ვესტფალიის მიწის მასალათა ტესტირების სააგენტომ (MPA) დაადგინა, რომ ფირი აკმაყოფილებს DIN EN 12600 სტანდარტის მოთხოვნებს.\n\n**OPALFILM Anti-shatter films**\n\nOPALFILM® მსხვრევის საწინააღმდეგო ფირებს უკაწრავი ზედაპირი აქვს და რამდენადაც ისინი გამჭვირვალეა, ისინი უზრუნველყოფს დაცვას ხილვადობის გაუარესების გარეშე. ამასთან, შემომავალი ულტრაიისფერი გამოსხივების შემცირებამ შეიძლება 99%-ს მიაღწიოს.\n\n**მახასიათებლები, ერთი შეხედვით:**\n- ხელს უშლის ნამსხვრევების გაფანტვას ჰაერში\n- მინას ანიჭებს ლამინირებული დაცული მინის თვისებებს\n- ნეიტრალური ფერის, შეიძლება კომბინირებულ იქნას მზის, პრიალის საწინააღმდეგო და პრივატულობის დაცვის თვისებებთან\n- ამცირებს ულტრაიისფერ გამოსხივებას 99%-მდე\n- სისქე შეადგენს 115µ - 230µ\n- არ ატარებს სითბოს\n- უკაწრავი ზედაპირი უზრუნველყოფს ხანგრძლივ ექსპლუატაციას\n- ადვილად იწმინდება\n- კლასიფიცირებულია, როგორც გამძლეობის კლასი 2(B)2 resp. 1(B)1 DIN EN 12600\n- გამოდგება საკვების წარმოებაში (IFS სტანდარტი)",
-      "details_en": "**Anti-shatter films**\n\nAnti-shatter films stabilize window glass and prevent splinters from scattering in the event of breakage. Polyester film with a thickness of 115μ – 230μ gives glass properties similar to laminated safety glass (LSG) and therefore features high resistance to breakage. Even if the glass itself breaks, the film will not allow splinters to scatter. The Materials Testing Institute of North Rhine-Westphalia (MPA) in Germany determined that the film meets the requirements of the DIN EN 12600 standard.\n\n**OPALFILM Anti-shatter films**\n\nOPALFILM® anti-shatter films have a scratch-resistant surface and, because they are transparent, provide protection without impairing visibility. In addition, reduction of incoming ultraviolet radiation can reach up to 99%.\n\n**Features at a glance:**\n- Prevents splinters from scattering into the air\n- Gives glass the properties of laminated safety glass\n- Neutral color, can be combined with solar, anti-glare and privacy protection features\n- Reduces ultraviolet radiation by up to 99%\n- Thickness is 115µ – 230µ\n- Does not transmit heat\n- Scratch-resistant surface ensures long service life\n- Easy to clean\n- Classified as resistance class 2(B)2 resp. 1(B)1 DIN EN 12600\n- Suitable for food production (IFS standard)"
+      "details_en": "**Anti-shatter films**\n\nAnti-shatter films stabilize window glass and prevent splinters from scattering in the event of breakage. Polyester film with a thickness of 115μ – 230μ gives glass properties similar to laminated safety glass (LSG) and therefore features high resistance to breakage. Even if the glass itself breaks, the film will not allow splinters to scatter. The Materials Testing Institute of North Rhine-Westphalia (MPA) in Germany determined that the film meets the requirements of the DIN EN 12600 standard.\n\n**OPALFILM Anti-shatter films**\n\nOPALFILM® anti-shatter films have a scratch-resistant surface and, because they are transparent, provide protection without impairing visibility. In addition, reduction of incoming ultraviolet radiation can reach up to 99%.\n\n**Features at a glance:**\n- Prevents splinters from scattering into the air\n- Gives glass the properties of laminated safety glass\n- Neutral color, can be combined with solar, anti-glare and privacy protection features\n- Reduces ultraviolet radiation by up to 99%\n- Thickness is 115µ – 230µ\n- Does not transmit heat\n- Scratch-resistant surface ensures long service life\n- Easy to clean\n- Classified as resistance class 2(B)2 resp. 1(B)1 DIN EN 12600\n- Suitable for food production (IFS standard)",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "decor",
@@ -79,37 +92,45 @@
       "desc_ka": "შექმენით ატმოსფერო, გაალამაზეთ და გააუმჯობესეთ არსებული მინის ზედაპირები მრავალფეროვანი დიზაინით.",
       "desc_en": "Create atmosphere, enhance and upgrade existing glass surfaces with a wide range of colors and patterns.",
       "details_ka": "**დეკორატიული და ორნამენტიანი ფირები**\n\nშექმენით ატმოსფერო, გაალამაზეთ და გააუმჯობესეთ არსებული მინის ზედაპირები:\nOPALFILM® ორნამენტიანი და დეკორატიული ფირებით შეგიძლიათ შექმნათ სიმყუდროვე, გადატიხროთ ოთახი ან გააუმჯობესოთ მინის პანელები და ამავე დროს გააძლიეროთ დიზაინი.\n\n**OPALFILM Decor and Ornamental films**\n\nჩვენი დიზაინერული ფირები ხელმისაწვდომია სხვადასხვა ფერების და შაბლონების ფართო სპექტრში და სინათლის გამტარობის და გამჭვირვალობის სხვადასხვა ხარისით და შეიძლება იდეალურად ჩაეწეროს ნებისმიერი ოთახის დიზაინში. თვით-ადჰეზიური მინის ფირები სრულიად ახალ შესახედაობას აძლევს ფანჯრებს, ოთახის ტიხრებს, ვიტრინიან კარადებს და კარებს, მეტიც, ისინი შეიძლება გამოყენებულ იქნას მთლიანი მინის კარებისა და ტიხრების მარკირებისთვის, რაც ხშირია თანამედროვე შენობებში.\nხელმისაწვდომია სხვადასხვა სისქის და OPALFILM® ორნამენტიანი და დეკორატიული ფირები, არჩევით, მსხვრევისგან დაცვის ფუნქციით, რომელიც შეესაბამება EN 12600 სტანდარტს.\n\n**გამოყენების სფეროები:**\n- სამრეწველო გამოფენების მშენებლობა\n- სველი წერტილები\n- მინის ტიხრები\n- მინის კარები\n- მთლიანი კარები\n- საკონფერენციო ოთახები\n- ლაბორატორიები\n- ფანჯრები, საცხოვრებელ შენობებში\n\n**ფირის დიზაინი:**\n- უჯრიანი\n- ზოლიანი\n- გამყინვარება",
-      "details_en": "**Decorative and ornamental films**\n\nCreate atmosphere, enhance and upgrade existing glass surfaces:\nWith OPALFILM® ornamental and decorative films you can create coziness, partition a room or upgrade glass panels while enhancing the design.\n\n**OPALFILM Decor and Ornamental films**\n\nOur designer films are available in a wide range of colors and patterns with varying degrees of light transmission and transparency, and can fit seamlessly into any room's design. Self-adhesive glass films give windows, room partitions, display cabinets and doors a completely new look; moreover, they can be used to mark full glass doors and partitions, which is common in modern buildings.\nOPALFILM® ornamental and decorative films are available in various thicknesses, optionally with shatter-protection functionality complying with the EN 12600 standard.\n\n**Areas of application:**\n- Trade fair / exhibition stand construction\n- Sanitary / wet areas\n- Glass partitions\n- Glass doors\n- Full glass doors\n- Conference rooms\n- Laboratories\n- Windows in residential buildings\n\n**Film designs:**\n- Checked / Grid\n- Striped\n- Frosted / Ice"
+      "details_en": "**Decorative and ornamental films**\n\nCreate atmosphere, enhance and upgrade existing glass surfaces:\nWith OPALFILM® ornamental and decorative films you can create coziness, partition a room or upgrade glass panels while enhancing the design.\n\n**OPALFILM Decor and Ornamental films**\n\nOur designer films are available in a wide range of colors and patterns with varying degrees of light transmission and transparency, and can fit seamlessly into any room's design. Self-adhesive glass films give windows, room partitions, display cabinets and doors a completely new look; moreover, they can be used to mark full glass doors and partitions, which is common in modern buildings.\nOPALFILM® ornamental and decorative films are available in various thicknesses, optionally with shatter-protection functionality complying with the EN 12600 standard.\n\n**Areas of application:**\n- Trade fair / exhibition stand construction\n- Sanitary / wet areas\n- Glass partitions\n- Glass doors\n- Full glass doors\n- Conference rooms\n- Laboratories\n- Windows in residential buildings\n\n**Film designs:**\n- Checked / Grid\n- Striped\n- Frosted / Ice",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "sun-protection",
       "ka": "OPALFILM® მზისგან დამცავი ფირები",
       "en": "OPALFILM® Sun protection films",
-      "image": "/assets/film-energy.jpg",
+      "image": "/assets/film-sun.jpg",
       "desc_ka": "იცავს მზის პირდაპირი ზემოქმედების და ზედმეტი სიცხისგან, ქმნის დაბალანსებულ კლიმატს ზაფხულსა და ზამთარში.",
       "desc_en": "Protects against direct sunlight and excessive heat, creating a balanced indoor climate in summer and winter.",
       "details_ka": "**მზისგან დამცავი ფირები.**\n\nOPALFILM® მზისგან დამცავი ფირი იცავს მზის პირდაპირი ზემოქმედების და ზედმეტი სიცხისგან. ის ოთახში დაბალანსებულ კლიმატს ქმნის ზაფხულში და ამცირებს სითბოს დანაკარგს ზამთარში. ხელმისაწვდომია სხვადასხვა ინტენსივობის და ელფერის ფირები და ამდენად, შესაძლებელია შერჩევა, ნებისმიერი მოთხოვნილების დასაკმაყოფილებლად.\n\n**OPALFILM Sun protection films**\n\nOPALFILM® მზისგან დამცავი ფირები არ იკაწრება და ადვილად სუფთავდება. ისინი გამოდგება ყველა სახის მინის ზედაპირისთვის, მაგ. კონსერვატორიებში, ქარხნის შენობებში, ოფისებში, ბინებში, მაღაზიის ვიტრინებისთვის და ა.შ. არსებობს მზისგან დამცავი ფირების ვერსიები შიგნიდან და გარედან დასამაგრებლად, ბევრი სხვადასხვა ვარიაციის სახით.",
-      "details_en": "**Sun protection films.**\n\nOPALFILM® sun protection film protects against direct sunlight and excessive heat. It creates a balanced indoor climate in summer and reduces heat loss in winter. Films of various intensities and tints are available, allowing selection to meet any requirement.\n\n**OPALFILM Sun protection films**\n\nOPALFILM® sun protection films are scratch-resistant and easy to clean. They are suitable for all types of glass surfaces, e.g. conservatories, factory buildings, offices, apartments, shop windows, etc. Versions of sun protection films are available for interior and exterior installation, in many different variations."
+      "details_en": "**Sun protection films.**\n\nOPALFILM® sun protection film protects against direct sunlight and excessive heat. It creates a balanced indoor climate in summer and reduces heat loss in winter. Films of various intensities and tints are available, allowing selection to meet any requirement.\n\n**OPALFILM Sun protection films**\n\nOPALFILM® sun protection films are scratch-resistant and easy to clean. They are suitable for all types of glass surfaces, e.g. conservatories, factory buildings, offices, apartments, shop windows, etc. Versions of sun protection films are available for interior and exterior installation, in many different variations.",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "birdsafe",
       "ka": "OPALFILM® birdsafe® — ფრინველებისგან დამცავი ფირი",
       "en": "OPALFILM® birdsafe® — Bird Protection Film",
-      "image": "/assets/film-birdsafe.jpg",
+      "image": "/assets/film-bird.jpg",
       "desc_ka": "უფერო, რომბებიანი შაბლონის ფირი, რომელიც 90%-ით ამცირებს ფრინველების მინასთან შეჯახების რისკს.",
       "desc_en": "Colorless film with a diamond pattern that reduces the risk of bird collisions with glass by 90%.",
       "details_ka": "**ფრინველებისგან ეფექტიანი დაცვა**\n\nOPALFILM® birdsafe® უზრუნველყოფს ფრინველების ეფექტიან დაცვას გამჭვირვალე ან მოსარკულ მინასთან შეჯახებისგან. დამცავი ფირი უფეროა, რომბებიანი შაბლონით, რომელიც სპეციალურადაა შემუშავებული ამ მიზნისთვის. ამის წყალობით ის ხილულია ფრინველებისთვის.\n\n**OPALFILM® birdsafe**\n\nმსხვრევისგან დამცავი ეფექტის გარდა, ფირი მინიმუმამდე, 90%-ით ამცირებს ფრინველების შეჯახების რისკს. ამას გარდა, მინის, როგორც საშენი მასალის უპირატესობები არ შემცირდება: არ შეიცვლება განათება და კლიმატი შენობაში.\nOPALFILM® birdsafe® დამცავი ფირი შეიძლება დამონტაჟდეს მინის ბრტყელ ზედაპირზე და ასევე შეიძლება გამოყენებულ იქნას ხმის შთანმთქმელი კედლების, მინის ფასადების და კერძო ბინებში ფანჯრების დასაცავად.\nმსხვრევის საწინააღმდეგო ფირის და რომბული შაბლონის წყალობით, OPALFILM® birdsafe® ინტეგრირებულ გადაწყვეტას წარმოადგენს ფრინველების დასაცავად, თანამედროვე მინის არქიტექტურის არსებობისას.\n\n**OPALFILM® birdsafe® დამონტაჟების მიზეზები**\n- მინიმუმამდე მცირდება ფრინველების შეჯახების რისკი\n- იცავს ნამსხვრევებისგან\n- უფეროა დღე-ღამის ნებისმიერ დროს\n- ადვილად შეიძლება ხელმეორედ გამოყენება\n- რეკომენდებულია ფრინველთა დაცვის წამყვანი ორგანიზაციების მიერ\n**შენიშვნა:** ფირი ეფექტიანია მხოლოდ ვერტიკალურად დამონტაჟებისას. ფირი უნდა დამონტაჟდეს შემინვის გარეთა მხარეს.",
-      "details_en": "**Effective protection for birds**\n\nOPALFILM® birdsafe® provides effective protection for birds against collisions with transparent or mirrored glass. The protective film is colorless with a diamond/rhombus pattern specifically developed for this purpose. As a result, it is visible to birds.\n\n**OPALFILM® birdsafe**\n\nIn addition to its shatter-protection effect, the film reduces the risk of bird collisions to a minimum, by 90%. Furthermore, the advantages of glass as a building material are not reduced: indoor lighting and climate do not change.\nOPALFILM® birdsafe® protective film can be installed on flat glass surfaces and can also be used to protect sound-absorbing walls, glass facades and windows in private homes.\nThanks to the anti-shatter film and diamond pattern, OPALFILM® birdsafe® represents an integrated solution for bird protection in modern glass architecture.\n\n**Reasons to install OPALFILM® birdsafe®**\n- Bird collision risk is reduced to a minimum\n- Protects against splinters\n- Colorless at any time of day or night\n- Can be easily reused\n- Recommended by leading bird protection organizations\n**Note:** The film is effective only when installed vertically. The film must be installed on the exterior side of the glazing."
+      "details_en": "**Effective protection for birds**\n\nOPALFILM® birdsafe® provides effective protection for birds against collisions with transparent or mirrored glass. The protective film is colorless with a diamond/rhombus pattern specifically developed for this purpose. As a result, it is visible to birds.\n\n**OPALFILM® birdsafe**\n\nIn addition to its shatter-protection effect, the film reduces the risk of bird collisions to a minimum, by 90%. Furthermore, the advantages of glass as a building material are not reduced: indoor lighting and climate do not change.\nOPALFILM® birdsafe® protective film can be installed on flat glass surfaces and can also be used to protect sound-absorbing walls, glass facades and windows in private homes.\nThanks to the anti-shatter film and diamond pattern, OPALFILM® birdsafe® represents an integrated solution for bird protection in modern glass architecture.\n\n**Reasons to install OPALFILM® birdsafe®**\n- Bird collision risk is reduced to a minimum\n- Protects against splinters\n- Colorless at any time of day or night\n- Can be easily reused\n- Recommended by leading bird protection organizations\n**Note:** The film is effective only when installed vertically. The film must be installed on the exterior side of the glazing.",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "uv-protection",
       "ka": "OPALFILM® ულტრაიისფერი გამოსხივებისგან დამცავი ფირები",
       "en": "OPALFILM® UV protection films",
-      "image": "/assets/film-uv.jpg",
+      "image": "/assets/film-sun.jpg",
       "desc_ka": "შთანთქავს მავნე ულტრაიისფერი გამოსხივების 99,5%-მდე (300–380 ნმ) და იცავს ობიექტებს გახუნებისგან.",
       "desc_en": "Absorbs up to 99.5% of harmful UV radiation (300–380 nm) and prevents objects from fading.",
       "details_ka": "**OPALFILM® ულტრაიისფერი გამოსხივებისგან დამცავი ფირები**\n\nმზის სინათლეს სასიცოცხლო მნიშვნელობა აქვს სიცოცხლის, ზრდის და კეთილდღეობისთვის. თუმცა, აგრესიული ულტრაიისფერი გამოსხივების ზედმეტი ზემოქმედება მავნეა. ძლიერი ულტრაიისფერი გამოსხივება იწვევს მასალების და გამოფენილი ობიექტების ფერების გახუნებას და კონსისტენციის შეცვლას. შემინვას არ შეუძლია სახიფათო ულტრაიისფერი სხივების მთლიანად გაფილტრვა. OPALFILM® ულტრაიისფერი გამოსხივებისგან დამცავი ფირები შთანთქავს ულტრაიისფერ სხივებს და ამგვარად ამცირებს მზის სინათლის აგრესიულობას.\n\n**OPALFILM UV protection films**\n\nსპეციალური ფირები შთანთქავს მავნე ულტრაიისფერი გამოსხივების 99,5%-მდე, 300 – 380 ნმ ტალღის სიგრძის დიაპაზონში. ულტრაიისფერი გამოსხივების ბლოკირება ეფექტიანად უშლის ხელს ყველა სახის ობიექტების გახუნებას, მზის ძლიერი გამოსხივებისგან. ამავე დროს, უფერო პოლიესტერის ფირი პრაქტიკულად შეუმჩნეველია, მისი ზედაპირი არ იკაწრება და ადვილად სუფთავდება. ამდენად, ფირები უზრუნველყოფს ეფექტიან დაცვას მზის სხივებისგან, თუმცა, უხილავია.\nშედეგად, ისინი გამოიყენება არამარტო უნივერმაღებსა და მუზეუმებში, არამედ ბინებშიც, ძვირფასი ობიექტების, გამოფენილი ნივთების, ექსპონატების და ავეჯის დასაცავად.\n\nსაერთო კონცეფციიდან და ინდივიდუალური საჭიროებიდან გამომდინარე, OPALFILM® ულტრაიისფერი გამოსხივებისგან დამცავი ფირები მიეწოდება როგორც გამჭვირვალე სისტემა ან სხვადასხვა ტონებში. ულტრაიისფერი გამოსხივებისგან ძალზე კარგად დაცვის გარდა, შეფერილი ფირები უზრუნველყოფს სიცხისგან ეფექტიან დაცვას. ეს მიიღწევა ფირის ბაცი ტონის / მეტალიზაციის მეშვეობით, წარმოების პროცესში.",
-      "details_en": "**OPALFILM® ultraviolet radiation protection films**\n\nSunlight is vital for life, growth and well-being. However, excessive exposure to aggressive ultraviolet radiation is harmful. Strong ultraviolet radiation causes fading of colors and changes in consistency of materials and exhibited objects. Glazing cannot completely filter out hazardous UV rays. OPALFILM® ultraviolet radiation protection films absorb UV rays and thus reduce the aggressiveness of sunlight.\n\n**OPALFILM UV protection films**\n\nThe special films absorb up to 99.5% of harmful ultraviolet radiation in the 300 – 380 nm wavelength range. Blocking UV radiation effectively prevents all kinds of objects from fading due to strong solar radiation. At the same time, the colorless polyester film is virtually invisible, its surface is scratch-resistant and easy to clean. Thus, the films provide effective protection against sun rays while remaining invisible.\nAs a result, they are used not only in department stores and museums, but also in homes to protect valuable objects, displayed items, exhibits and furniture.\n\nDepending on the overall concept and individual needs, OPALFILM® ultraviolet radiation protection films are supplied as a transparent system or in various tints. In addition to very good protection against UV radiation, tinted films provide effective protection against heat. This is achieved through light tinting / metallization of the film during the manufacturing process."
+      "details_en": "**OPALFILM® ultraviolet radiation protection films**\n\nSunlight is vital for life, growth and well-being. However, excessive exposure to aggressive ultraviolet radiation is harmful. Strong ultraviolet radiation causes fading of colors and changes in consistency of materials and exhibited objects. Glazing cannot completely filter out hazardous UV rays. OPALFILM® ultraviolet radiation protection films absorb UV rays and thus reduce the aggressiveness of sunlight.\n\n**OPALFILM UV protection films**\n\nThe special films absorb up to 99.5% of harmful ultraviolet radiation in the 300 – 380 nm wavelength range. Blocking UV radiation effectively prevents all kinds of objects from fading due to strong solar radiation. At the same time, the colorless polyester film is virtually invisible, its surface is scratch-resistant and easy to clean. Thus, the films provide effective protection against sun rays while remaining invisible.\nAs a result, they are used not only in department stores and museums, but also in homes to protect valuable objects, displayed items, exhibits and furniture.\n\nDepending on the overall concept and individual needs, OPALFILM® ultraviolet radiation protection films are supplied as a transparent system or in various tints. In addition to very good protection against UV radiation, tinted films provide effective protection against heat. This is achieved through light tinting / metallization of the film during the manufacturing process.",
+      "video_file": "",
+      "video_url": ""
     },
     {
       "slug": "facade",
@@ -119,7 +140,209 @@
       "desc_ka": "იდეალურია ფასადების განახლების ან რესტრუქტურიზაციისთვის პლასტიკის, ალუმინის და ფოლადის ზედაპირებზე (-50°C-დან +100°C-მდე).",
       "desc_en": "Ideal for renovating or refurbishing facades on plastic, aluminum and steel surfaces (-50°C to +100°C).",
       "details_ka": "**ფასადის ფირი**\n\nHAVERKAMP’S ფასადის ფირები იდეალურია ფასადების განახლების ან რესტრუქტურიზაციისთვის სხვადასხვა ტიპის შენობებზე და სამშენებლო ზონებში. ფირის სისტემა ეწებება მუდმივად და პლასტიკის, ალუმინის, ფოლადის სუფთა თუ შეღებილ ზედაპირებს, როგორებიცაა ფასადის გაძლიერებული პანელები, ახალ შესახედაობას აძლევს. ფირის გამოყენება შეიძლება შიგნიდანაც და გარედანაც და შეიძლება გამოყენებულ იქნას საღებავის ნაცვლად.\n\n**OPALFILM-ის ფასადის ფირები**\nHAVERKAMP-ის ფასადის ფირები მონტაჟისთანავე უზრუნველყოფს ზედაპირის დაცვას ნაადრევი დაძველების, გახუნების, ეროზიის, ტენის, ობისა და მავნე ულტრაიისფერი სხივების ზემოქმედებისგან. ისინი ახანგრძლივებს ექსპლუატაციის ვადას და იცავს ფასადისა თუ ფანჯრის ჩარჩოების მასალებს. ფირის ტიპიდან გამომდინარე, ზედაპირს შესაძლოა მიენიჭოს მბრწყინავი, პრიალა ან გლუვი ფაქტურა. HAVERKAMP-ის ფასადის ფირები მდგრადია ატმოსფერული პირობების მიმართ, ხოლო მათი გამოყენების ტემპერატურული დიაპაზონი -50°C-დან +100°C-მდეა.\n\n**უპირატესობები შეღებვასთან შედარებით**\nექსპლუატაციის ციკლის შეფასებისას (ISO 14040 სტანდარტის მიხედვით), HAVERKAMP-ის ფასადის ფირებს საღებავის საფართან შედარებით 50%-დან 80%-მდე უკეთესი მაჩვენებლები აქვს. ტრადიციულ შეღებვასთან ან ფასადის განახლების სხვა სისტემებთან შედარებით, ფირის მონტაჟი გაცილებით სწრაფი, სუფთა და ბიუჯეტურია. ფირის სისტემებზე მუშაობა შესაძლებელია 0°C ტემპერატურამდე.\n\n**HAVERKAMP-ის ფასადის ფირების უპირატესობები:**\n- უნივერსალურობა: გამოიყენება პლასტიკის, ალუმინის, შეუღებავი თუ შეღებილი ფოლადის ზედაპირებისა და ფასადის პანელების რესტრუქტურიზაციისთვის;\n- კომპლექსური დაცვა: იცავს ფასადს ნაადრევი დაძველების, გახუნების, ეროზიის, ტენის, ობისა და UV გამოსხივებისგან;\n- მრავალმხრივი გამოყენება: ეფექტურია როგორც შიდა, ისე გარე სამუშაოებისთვის;\n- ეკონომიურობა: საღებავთან შედარებით ნაკლებად შრომატევადია და ხელსაყრელია ბიუჯეტისთვის;\n- მდგრადობა: არ არის მგრძნობიარე მკაცრი ატმოსფერული პირობების მიმართ;\n- ესთეტიკა: მუდამ აკურატული, თანამედროვე და დიზაინზე ორიენტირებული ვიზუალი.",
-      "details_en": "**Facade film**\n\nHAVERKAMP’S facade films are ideal for renovating or refurbishing facades on various types of buildings and construction areas. The film system adheres permanently and gives clean or painted surfaces of plastic, aluminum, and steel, such as reinforced facade panels, a new appearance. The film can be used both indoors and outdoors and can be used instead of paint.\n\n**OPALFILM facade films**\nHAVERKAMP facade films immediately protect the surface against premature aging, fading, erosion, moisture, mold and harmful UV rays. They extend service life and protect facade or window frame materials. Depending on the film type, the surface can be given a glossy, shiny or smooth texture. HAVERKAMP facade films are weather-resistant, with an operating temperature range from -50°C to +100°C.\n\n**Advantages compared to painting**\nIn life cycle assessment (according to ISO 14040), HAVERKAMP facade films achieve 50% to 80% better results compared to paint coatings. Compared to traditional painting or other facade renovation systems, film installation is much faster, cleaner and more budget-friendly. Work on film systems is possible down to 0°C.\n\n**Advantages of HAVERKAMP facade films:**\n- Versatility: used for refurbishing plastic, aluminum, unpainted or painted steel surfaces and facade panels;\n- Comprehensive protection: protects the facade against premature aging, fading, erosion, moisture, mold and UV radiation;\n- Versatile application: effective for both indoor and outdoor work;\n- Cost-effectiveness: less labor-intensive and budget-friendly compared to paint;\n- Weather resistance: not sensitive to harsh weather conditions;\n- Aesthetics: always neat, modern and design-oriented appearance."
+      "details_en": "**Facade film**\n\nHAVERKAMP’S facade films are ideal for renovating or refurbishing facades on various types of buildings and construction areas. The film system adheres permanently and gives clean or painted surfaces of plastic, aluminum, and steel, such as reinforced facade panels, a new appearance. The film can be used both indoors and outdoors and can be used instead of paint.\n\n**OPALFILM facade films**\nHAVERKAMP facade films immediately protect the surface against premature aging, fading, erosion, moisture, mold and harmful UV rays. They extend service life and protect facade or window frame materials. Depending on the film type, the surface can be given a glossy, shiny or smooth texture. HAVERKAMP facade films are weather-resistant, with an operating temperature range from -50°C to +100°C.\n\n**Advantages compared to painting**\nIn life cycle assessment (according to ISO 14040), HAVERKAMP facade films achieve 50% to 80% better results compared to paint coatings. Compared to traditional painting or other facade renovation systems, film installation is much faster, cleaner and more budget-friendly. Work on film systems is possible down to 0°C.\n\n**Advantages of HAVERKAMP facade films:**\n- Versatility: used for refurbishing plastic, aluminum, unpainted or painted steel surfaces and facade panels;\n- Comprehensive protection: protects the facade against premature aging, fading, erosion, moisture, mold and UV radiation;\n- Versatile application: effective for both indoor and outdoor work;\n- Cost-effectiveness: less labor-intensive and budget-friendly compared to paint;\n- Weather resistance: not sensitive to harsh weather conditions;\n- Aesthetics: always neat, modern and design-oriented appearance.",
+      "video_file": "",
+      "video_url": ""
     }
-  ]
+  ],
+  "services": [
+    {
+      "ka": "ენერგოეფექტური და უსაფრთხოების ფირების მონტაჟი",
+      "en": "Installation of energy-efficient and security films"
+    },
+    {
+      "ka": "MEP პროექტირება (შიდა საინჟინრო ქსელები)",
+      "en": "MEP design (internal engineering networks)"
+    },
+    {
+      "ka": "გათბობის, გაგრილებისა და ვენტილაციის სისტემების მონტაჟი (HVAC)",
+      "en": "Heating, cooling and ventilation (HVAC) installation"
+    },
+    {
+      "ka": "ელექტროობისა და სუსტი დენების სისტემების ინსტალაცია",
+      "en": "Electrical and low-current systems installation"
+    },
+    {
+      "ka": "სახანძრო უსაფრთხოების სისტემების მოწყობა",
+      "en": "Fire safety systems"
+    },
+    {
+      "ka": "წყლის ლითონის საცავებისა და რეზერვუარების მონტაჟი",
+      "en": "Metal water tanks and reservoirs installation"
+    }
+  ],
+  "brands": [
+    {
+      "slug": "haverkamp",
+      "name": "HAVERKAMP",
+      "logo": "/assets/brand-haverkamp.png",
+      "country_ka": "გერმანია",
+      "country_en": "Germany"
+    },
+    {
+      "slug": "opalfilm",
+      "name": "OPALFILM",
+      "logo": "/assets/brand-opalfilm.png",
+      "country_ka": "გერმანია",
+      "country_en": "Germany"
+    },
+    {
+      "slug": "sabiana",
+      "name": "SABIANA",
+      "logo": "/assets/brand-sabiana.png",
+      "country_ka": "იტალია",
+      "country_en": "Italy"
+    },
+    {
+      "slug": "ilurco",
+      "name": "ILURCO",
+      "logo": "/assets/brand-ilurco.png",
+      "country_ka": "ესპანეთი",
+      "country_en": "Spain"
+    },
+    {
+      "slug": "norma",
+      "name": "Norma",
+      "logo": "/assets/brand-norma.png",
+      "country_ka": "გერმანია",
+      "country_en": "Germany"
+    },
+    {
+      "slug": "aydin",
+      "name": "AYDIN",
+      "logo": "/assets/brand-aydin.png",
+      "country_ka": "თურქეთი",
+      "country_en": "Turkey"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026",
+      "title_ka": "უსაფრთხოების ფირების ინსტალაციის სერტიფიკატი განახლდა",
+      "title_en": "Security film installation certificate renewed",
+      "image": "/images/news-certificate-2026.png",
+      "video_file": "",
+      "video_url": "",
+      "body_ka": [
+        "შპს „ჯი აი სი“-მ 2026 წელს კვლავ განაახლა უსაფრთხოების ფირების ინსტალაციის სერტიფიკატი.",
+        "ჩვენმა გუნდმა გაიარა სპეციალური გადამზადების კურსი, რაც გვაძლევს ოფიციალურ უფლებას, განვახორციელოთ ნებისმიერი სირთულის უსაფრთხოების ფირების მონტაჟი უმაღლესი სტანდარტების დაცვით."
+      ],
+      "body_en": [
+        "In 2026, GIC LLC renewed its security film installation certificate.",
+        "Our team completed a dedicated training course, officially qualifying us to install security films of any complexity to the highest standards."
+      ]
+    },
+    {
+      "date": "2022",
+      "title_ka": "NORMA GROUP-ის ოფიციალური წარმომადგენელი",
+      "title_en": "Official representative of NORMA GROUP",
+      "image": "/images/news-norma-group.png",
+      "video_file": "",
+      "video_url": "",
+      "body_ka": [
+        "2022 წლიდან შპს ჯი აი სი არის გერმანული მწარმოებლის NORMA GROUP-ის ოფიციალური წარმომადგენელი საქართველოში, სომხეთსა და აზერბაიჯანში. NORMA GROUP წარმოადგენს საერთაშორისო ბაზრის ლიდერს ინჟინერიული და სტანდარტიზებული შეერთების ტექნოლოგიების სფეროში."
+      ],
+      "body_en": [
+        "Since 2022, GIC LLC has been the official representative of the German manufacturer NORMA GROUP in Georgia, Armenia, and Azerbaijan. NORMA GROUP is an international market leader in engineered and standardized joining technologies."
+      ]
+    }
+  ],
+  "contact": {
+    "phone": "+995 592 68 57 57",
+    "email": "info@gic.com.ge",
+    "address_ka": "ი. ჭავჭავაძის გამზ. #30, თბილისი",
+    "address_en": "30 I. Chavchavadze Ave, Tbilisi",
+    "map": "https://maps.app.goo.gl/XN43CipzVdFyaz689",
+    "facebook": "",
+    "instagram": "",
+    "linkedin": "",
+    "whatsapp": ""
+  },
+  "cta": {
+    "enabled": true,
+    "title_ka": "გჭირდებათ დამცავი ფირი?",
+    "title_en": "Need window film?",
+    "text_ka": "დაგვირეკეთ ან მოგვწერეთ — შეგირჩევთ თქვენს ობიექტზე შესაფერის ფირს.",
+    "text_en": "Call or write to us — we will help you choose the right film for your building."
+  },
+  "strings": {
+    "home_ka": "მთავარი",
+    "home_en": "Home",
+    "services_ka": "მომსახურება",
+    "services_en": "Services",
+    "films_ka": "დამცავი ფირები",
+    "films_en": "Window films",
+    "projects_ka": "შესრულებული პროექტები",
+    "projects_en": "Completed projects",
+    "news_ka": "სიახლეები",
+    "news_en": "News",
+    "contact_ka": "კონტაქტი",
+    "contact_en": "Contact",
+    "films_eyebrow_ka": "პროდუქტები",
+    "films_eyebrow_en": "Products",
+    "films_title_ka": "დამცავი ფირების სახეობები",
+    "films_title_en": "Types of window film",
+    "films_intro_ka": "GIC გთავაზობთ ევროპული ბრენდების — HAVERKAMP და OPALFILM — მინის ფირებს ნებისმიერი ამოცანისთვის: უსაფრთხოება, ენერგოდაზოგვა, მზისგან დაცვა, დეკორი.",
+    "films_intro_en": "GIC supplies and installs window films from European brands HAVERKAMP and OPALFILM for every need: security, energy saving, sun control and decoration.",
+    "services_eyebrow_ka": "რას ვაკეთებთ",
+    "services_eyebrow_en": "What we do",
+    "services_title_ka": "მომსახურების ჩამონათვალი",
+    "services_title_en": "Our services",
+    "services_intro_ka": "ფირების მონტაჟის გარდა, 2022 წლიდან ვაპროექტებთ და ვამონტაჟებთ შენობის საინჟინრო (MEP) სისტემებს.",
+    "services_intro_en": "Alongside window film installation, since 2022 we design and install building engineering (MEP) systems.",
+    "projects_eyebrow_ka": "პორტფოლიო",
+    "projects_eyebrow_en": "Portfolio",
+    "projects_intro_ka": "ობიექტები, სადაც GIC-მა დამცავი და ენერგოდამზოგავი ფირები დაამონტაჟა.",
+    "projects_intro_en": "Buildings where GIC has installed security, energy-saving and sun-control films.",
+    "brands_title_ka": "ბრენდები, რომლებსაც წარმოვადგენთ",
+    "brands_title_en": "Brands we represent",
+    "news_intro_ka": "კომპანიის სიახლეები.",
+    "news_intro_en": "Company news.",
+    "contact_intro_ka": "დაგვიკავშირდით ფირის შერჩევის, ფასისა და მონტაჟის ვადების შესახებ.",
+    "contact_intro_en": "Get in touch about film selection, pricing and installation timelines.",
+    "all_projects_ka": "ყველა პროექტი",
+    "all_projects_en": "All projects",
+    "read_more_ka": "გაიგე მეტი",
+    "read_more_en": "Learn more",
+    "gallery_ka": "ფოტოები",
+    "gallery_en": "Photos",
+    "videos_ka": "ვიდეოები",
+    "videos_en": "Videos",
+    "footer_about_ka": "მინის დამცავი ფირების წამყვანი ევროპული ბრენდების ოფიციალური წარმომადგენელი საქართველოში.",
+    "footer_about_en": "Official representative of leading European window protective film brands in Georgia.",
+    "company_ka": "შპს „ჯი აი სი“",
+    "company_en": "GIC LLC",
+    "rights_ka": "ყველა უფლება დაცულია.",
+    "rights_en": "All rights reserved.",
+    "pages_ka": "გვერდები",
+    "pages_en": "Pages",
+    "menu_ka": "მენიუ",
+    "menu_en": "Menu",
+    "m2_ka": "მ²",
+    "m2_en": "m²",
+    "client_ka": "დამკვეთი",
+    "client_en": "Client",
+    "film_type_ka": "ფირის ტიპი",
+    "film_type_en": "Film type",
+    "area_ka": "ფართობი",
+    "area_en": "Area",
+    "year_ka": "წელი",
+    "year_en": "Year",
+    "other_projects_ka": "სხვა პროექტები",
+    "other_projects_en": "Other projects",
+    "no_posts_ka": "ჩანაწერები ჯერ არ არის.",
+    "no_posts_en": "No entries yet.",
+    "phone_ka": "ტელეფონი",
+    "phone_en": "Phone",
+    "email_ka": "ელ-ფოსტა",
+    "email_en": "Email",
+    "address_ka": "მისამართი",
+    "address_en": "Address",
+    "open_map_ka": "რუკაზე ნახვა",
+    "open_map_en": "View on map",
+    "not_found_ka": "გვერდი ვერ მოიძებნა",
+    "not_found_en": "Page not found",
+    "not_found_text_ka": "მოთხოვნილი გვერდი არ არსებობს.",
+    "not_found_text_en": "The requested page does not exist."
+  }
 }

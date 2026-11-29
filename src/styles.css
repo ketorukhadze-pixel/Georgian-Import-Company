@@ -185,10 +185,10 @@ a.card { text-decoration: none; color: inherit; display: block; }
 .film-card__img { height: 170px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .film-card__img img { width: 100%; height: 100%; object-fit: cover; }
 .film-card__img--contain img { object-fit: contain; padding: 10px; }
-.film-card__body { padding: 20px 22px 24px; }
-.brands { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; align-items: center; }
-.brands__item { background: #fff; border: 1px solid var(--line); border-radius: 12px; height: 96px; display: flex; align-items: center; justify-content: center; padding: 14px 18px; }
-.brands__item img { max-height: 64px; width: auto; object-fit: contain; }
+.film-card__body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.brands { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; align-items: stretch; }
+.brands__item { background: #fff; border: 1px solid var(--line); border-radius: 12px; min-height: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 14px; }
+.brands__item img { max-height: 54px; width: auto; object-fit: contain; }
 .badges { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
 .badges img { max-height: 96px; width: auto; }
 .entry-content .wp-block-image img { max-height: 420px; width: auto; }
@@ -248,42 +248,52 @@ html[lang^="ka"] .eyebrow, html[lang^="ka"] .contact-list strong, html[lang^="ka
 
 .about-partner-photo img {
   max-width: 100%;
+  max-height: 320px;
+  width: auto;
   height: auto;
+  object-fit: contain;
   border-radius: 12px;
 }
 
 /* Symmetric photo next to services list */
+.services-side-photo {
+  width: 100%;
+}
+
 .services-side-photo img {
   width: 100%;
   aspect-ratio: 4 / 3;
+  max-height: 400px;
   object-fit: cover;
   border-radius: 14px;
   display: block;
 }
 
-/* Brand country label under logo */
-.brands__item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
+/* Brand country / caption label under logo */
 .brands__country {
   font-size: 0.85rem;
   font-weight: 600;
   color: #55657d;
   text-align: center;
+  line-height: 1.3;
 }
 
 /* Natural image size on News page */
+.news-card__img--natural {
+  display: flex;
+  justify-content: center;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  padding: 14px;
+}
+
 .news-card__img--natural img {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: none;
+  max-height: 760px;
   object-fit: contain;
+  border-radius: 8px;
 }
 
 /* Film detail modal popup ("გაიგე მეტი") */
@@ -323,9 +333,17 @@ html[lang^="ka"] .eyebrow, html[lang^="ka"] .contact-list strong, html[lang^="ka
   border-radius: 50%;
   border: 1px solid rgba(15, 23, 42, 0.15);
   background: #ffffff;
+  color: var(--navy);
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.film-modal__close:hover {
+  background: var(--navy);
+  color: #ffffff;
 }
 
 .film-modal__media {
@@ -334,6 +352,32 @@ html[lang^="ka"] .eyebrow, html[lang^="ka"] .contact-list strong, html[lang^="ka
 
 .film-modal__media img {
   max-width: 100%;
+  max-height: 320px;
+  width: auto;
   height: auto;
   border-radius: 10px;
+}
+
+.film-modal__body ul {
+  margin: 0 0 1em;
+  padding-left: 22px;
+}
+
+.film-modal__body li {
+  margin-bottom: 6px;
+}
+
+.film-card__actions {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.film-card__actions .btn {
+  cursor: pointer;
+  background: transparent;
+}
+
+.film-card__actions .btn:hover {
+  background: var(--navy);
+  color: #fff;
 }
