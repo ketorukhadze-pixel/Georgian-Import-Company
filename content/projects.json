@@ -39,6 +39,18 @@
     "hidden": false
   },
   {
+    "title_ka": "სასტუმრო პარაგრაფი",
+    "title_en": "Hotel Paragraph",
+    "date": "2026-10-14",
+    "image": "/images/project-hotel-paragraph.png",
+    "description_ka": "სასტუმროს ტერიტორიაზე დამონტაჟდა პლასტმასის ზედაპირებისთვის განკუთვნილი ფირები.",
+    "description_en": "Films for plastic surfaces installed on the hotel grounds.",
+    "film_type_ka": "სპეციალური ფირი",
+    "film_type_en": "Special-purpose film",
+    "slug": "hotel-paragraph",
+    "hidden": false
+  },
+  {
     "title_ka": "GIRTEKA",
     "title_en": "GIRTEKA",
     "date": "2026-10-30",
@@ -240,18 +252,6 @@
     "film_type_ka": "მზისგან დამცავი ფირი",
     "film_type_en": "Sun-control film",
     "slug": "rustavi-rowing-base",
-    "hidden": false
-  },
-  {
-    "title_ka": "სასტუმრო პარაგრაფი",
-    "title_en": "Hotel Paragraph",
-    "date": "2026-10-14",
-    "image": "/images/project-hotel-paragraph.png",
-    "description_ka": "სასტუმროს ტერიტორიაზე დამონტაჟდა პლასტმასის ზედაპირებისთვის განკუთვნილი ფირები.",
-    "description_en": "Films for plastic surfaces installed on the hotel grounds.",
-    "film_type_ka": "სპეციალური ფირი",
-    "film_type_en": "Special-purpose film",
-    "slug": "hotel-paragraph",
     "hidden": false
   },
   {
