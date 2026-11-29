@@ -4,6 +4,21 @@
   "buildCommand": "node src/build.js",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/gic", "destination": "/", "permanent": true },
+    { "source": "/gic/", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/gic/მომსახურება", "destination": "/services/", "permanent": true },
+    { "source": "/gic/მომსახურება/", "destination": "/services/", "permanent": true },
+    { "source": "/gic/სიახლეები", "destination": "/news/", "permanent": true },
+    { "source": "/gic/სიახლეები/", "destination": "/news/", "permanent": true },
+    { "source": "/gic/კონტაქტი", "destination": "/contact/", "permanent": true },
+    { "source": "/gic/კონტაქტი/", "destination": "/contact/", "permanent": true },
+    { "source": "/დამცვავი-ფირები", "destination": "/films/", "permanent": true },
+    { "source": "/დამცვავი-ფირები/:path*", "destination": "/films/", "permanent": true },
+    { "source": "/შესრულებული-პროექტები", "destination": "/projects/", "permanent": true },
+    { "source": "/შესრულებული-პროექტები/:path*", "destination": "/projects/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

@@ -141,6 +141,23 @@ const slugify = (s) => String(s || '').toLowerCase()
 
 const url = (lang, p) => `${PREFIX[lang]}${p}`;
 const abs = (p) => SITE_URL + p;
+const absMedia = (p) => {
+  const s = String(p || '');
+  if (!s) return SITE_URL + '/assets/hero.jpg';
+  if (/^https?:\/\//i.test(s)) return encodeURI(s);
+  return SITE_URL + encodeURI(s.startsWith('/') ? s : `/${s}`);
+};
+const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
+const breadcrumbLd = (lang, items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, p], idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name,
+    item: abs(url(lang, p)),
+  })),
+});
 const telHref = () => 'tel:' + String((site.contact && site.contact.phone) || '').replace(/[^0-9+]/g, '');
 
 function write(rel, content) {
@@ -268,7 +285,7 @@ function layout(lang, o) {
   const heroDesc = pick(site.hero, 'text', lang) || '';
   const title = o.title ? `${o.title} — GIC` : `GIC — ${heroTitle}`;
   const desc = trimWords(o.description || heroDesc, 30);
-  const ogImage = abs(o.image || (site.hero && site.hero.image) || '/assets/hero.jpg');
+  const ogImage = absMedia(o.image || (site.hero && site.hero.image) || '/assets/hero.jpg');
   const navItems = HEADER_NAV.map(([k, p]) =>
     `<li class="${o.section === k ? 'is-current' : ''}"><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('');
   const langSwitch = LANGS.map((l) =>
@@ -289,18 +306,23 @@ function layout(lang, o) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="robots" content="${o.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="ka" href="${abs(url('ka', o.path))}">
 <link rel="alternate" hreflang="en" href="${abs(url('en', o.path))}">
 <link rel="alternate" hreflang="x-default" href="${abs(url('ka', o.path))}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="GIC">
+<meta property="og:type" content="${esc(o.ogType || 'website')}">
+<meta property="og:site_name" content="GIC — Georgian Import Company">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${ogImage}">
+<meta property="og:image" content="${esc(ogImage)}">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta property="og:locale:alternate" content="${OG_LOCALE[other]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(ogImage)}">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -452,18 +474,55 @@ function homePage(lang) {
   const srvSec = site.services_section || {};
   const ld = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'GIC',
-    legalName: t('company', lang),
-    url: abs(url(lang, '/')),
-    logo: abs('/assets/logo-gic.png'),
-    image: abs(h.image || '/assets/hero.jpg'),
-    telephone: c.phone,
-    email: c.email,
-    foundingDate: h.founded_year || '2013',
-    description: pick(h, 'text', lang),
-    address: { '@type': 'PostalAddress', streetAddress: pick(c, 'address', lang), addressLocality: lang === 'en' ? 'Tbilisi' : 'თბილისი', addressCountry: 'GE' },
-    sameAs: [c.facebook, c.instagram, c.linkedin].filter(Boolean),
+    '@graph': [
+      {
+        '@type': 'LocalBusiness',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'GIC — Georgian Import Company',
+        alternateName: t('company', lang),
+        legalName: t('company', lang),
+        url: abs(url(lang, '/')),
+        logo: abs('/assets/logo-gic.png'),
+        image: absMedia(h.image || '/assets/hero.jpg'),
+        telephone: c.phone,
+        email: c.email,
+        foundingDate: h.founded_year || '2013',
+        description: pick(h, 'text', lang),
+        areaServed: { '@type': 'Country', name: 'Georgia' },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: pick(c, 'address', lang),
+          addressLocality: lang === 'en' ? 'Tbilisi' : 'თბილისი',
+          addressCountry: 'GE',
+        },
+        brand: (site.brands || []).map((b) => ({
+          '@type': 'Brand',
+          name: Array.isArray(b) ? b[1] : (b.name || ''),
+        })).filter((b) => b.name),
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: t('films_title', lang),
+          itemListElement: (site.films || []).map((f) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Product',
+              name: f[lang] || f.ka || f.en || '',
+              description: pick(f, 'desc', lang),
+              image: absMedia(f.image || `/assets/film-${f.slug}.jpg`),
+            },
+          })),
+        },
+        sameAs: [c.facebook, c.instagram, c.linkedin].filter(Boolean),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: 'GIC — Georgian Import Company',
+        inLanguage: ['ka', 'en'],
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+    ],
   };
   const latest = projects.slice(0, 6);
   const aboutParas = (ab[`paragraphs_${lang}`] || ab.paragraphs_ka || []);
@@ -551,7 +610,25 @@ function servicesPage(lang) {
   </div>
 </div></section>
 ${ctaBand(lang)}`;
-  return layout(lang, { path: '/services/', section: 'services', title: t('services', lang), description: t('services_intro', lang), body });
+  const head = [
+    ldScript(breadcrumbLd(lang, [[t('home', lang), '/'], [t('services', lang), '/services/']])),
+    ldScript({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      serviceType: t('services', lang),
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Georgia' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: t('services_title', lang),
+        itemListElement: (site.services || []).map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s[lang] || s.ka || '' },
+        })),
+      },
+    }),
+  ].join('\n');
+  return layout(lang, { path: '/services/', section: 'services', title: t('services', lang), description: t('services_intro', lang), image: servicePhoto, head, body });
 }
 
 function filmsPage(lang) {
@@ -561,7 +638,21 @@ function filmsPage(lang) {
   ${renderFilmsGridAndModals(lang)}
 </div></section>
 ${ctaBand(lang)}`;
-  return layout(lang, { path: '/films/', section: 'films', title: t('films', lang), description: t('films_intro', lang), body });
+  const head = [
+    ldScript(breadcrumbLd(lang, [[t('home', lang), '/'], [t('films', lang), '/films/']])),
+    ldScript({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: t('films_title', lang),
+      itemListElement: (site.films || []).map((f, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: f[lang] || f.ka || f.en || '',
+        url: `${abs(url(lang, '/films/'))}#${f.slug || `film-${idx}`}`,
+      })),
+    }),
+  ].join('\n');
+  return layout(lang, { path: '/films/', section: 'films', title: t('films', lang), description: t('films_intro', lang), head, body });
 }
 
 function projectsPage(lang) {
@@ -571,7 +662,8 @@ function projectsPage(lang) {
   ${projects.length ? `<div class="grid grid--3">${projects.map((p) => projectCard(p, lang)).join('')}</div>` : `<p>${esc(t('no_posts', lang))}</p>`}
 </div></section>
 ${ctaBand(lang)}`;
-  return layout(lang, { path: '/projects/', section: 'projects', title: t('projects', lang), description: t('projects_intro', lang), body });
+  const head = ldScript(breadcrumbLd(lang, [[t('home', lang), '/'], [t('projects', lang), '/projects/']]));
+  return layout(lang, { path: '/projects/', section: 'projects', title: t('projects', lang), description: t('projects_intro', lang), head, body });
 }
 
 function projectPage(p, lang) {
@@ -600,9 +692,10 @@ ${others.length ? `<section class="section section--alt"><div class="container">
   <div class="section__head"><h2>${esc(t('other_projects', lang))}</h2><a class="btn btn--outline" href="${url(lang, '/projects/')}">${esc(t('all_projects', lang))}</a></div>
   <div class="grid grid--3">${others.map((x) => projectCard(x, lang)).join('')}</div>
 </div></section>` : ''}`;
+  const head = ldScript(breadcrumbLd(lang, [[t('home', lang), '/'], [t('projects', lang), '/projects/'], [title, `/projects/${p._slug}/`]]));
   return layout(lang, {
-    path: `/projects/${p._slug}/`, section: 'projects', title,
-    description: pick(p, 'description', lang), image: p.image ? img(p.image, 1600) : '', body,
+    path: `/projects/${p._slug}/`, section: 'projects', title, ogType: 'article',
+    description: pick(p, 'description', lang), image: p.image ? img(p.image, 1600) : '', head, body,
   });
 }
 
@@ -625,7 +718,18 @@ function newsPage(lang) {
   }).join('');
   const body = `${pageHero(lang, t('news', lang))}
 <section class="section"><div class="container" style="max-width:860px">${items || `<p>${esc(t('no_posts', lang))}</p>`}</div></section>`;
-  return layout(lang, { path: '/news/', section: 'news', title: t('news', lang), description: t('news_intro', lang), body });
+  const head = [
+    ldScript(breadcrumbLd(lang, [[t('home', lang), '/'], [t('news', lang), '/news/']])),
+    ...(site.news || []).map((n) => ldScript({
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: pick(n, 'title', lang) || '',
+      datePublished: n.date || undefined,
+      image: n.image ? absMedia(n.image) : undefined,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    })),
+  ].join('\n');
+  return layout(lang, { path: '/news/', section: 'news', title: t('news', lang), description: t('news_intro', lang), head, body });
 }
 
 function contactPage(lang) {
@@ -643,7 +747,8 @@ function contactPage(lang) {
   </div>
   <iframe class="map-embed" loading="lazy" title="${esc(t('open_map', lang))}" src="https://www.google.com/maps?q=${encodeURIComponent(c.address_en || addr)}&output=embed"></iframe>
 </div></section>`;
-  return layout(lang, { path: '/contact/', section: 'contact', title: t('contact', lang), description: `${t('contact_intro', lang)} ${c.phone || ''}, ${c.email || ''}`, body });
+  const head = ldScript(breadcrumbLd(lang, [[t('home', lang), '/'], [t('contact', lang), '/contact/']]));
+  return layout(lang, { path: '/contact/', section: 'contact', title: t('contact', lang), description: `${t('contact_intro', lang)} ${c.phone || ''}, ${c.email || ''}`, head, body });
 }
 
 function notFoundPage() {
@@ -653,7 +758,7 @@ function notFoundPage() {
   <p>${esc(t('not_found_text', 'ka'))}</p>
   <a class="btn btn--primary" href="/">${esc(t('home', 'ka'))}</a> <a class="btn btn--outline" href="/en/">Home</a>
 </div></section>`;
-  return layout(lang, { path: '/404/', title: '404', body }).replace('<head>', '<head>\n<meta name="robots" content="noindex">');
+  return layout(lang, { path: '/404/', title: '404', noindex: true, body });
 }
 
 /* ---------------- build ---------------- */
