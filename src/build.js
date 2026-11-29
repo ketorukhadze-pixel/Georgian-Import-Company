@@ -22,8 +22,11 @@ const ASSET_V = Date.now().toString(36);
 
 /* ---------------- helpers ---------------- */
 const esc = (s) => String(s == null ? '' : s)
-  .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
-  .replace(/"/g, '"').replace(/'/g, ''');
+  .replace(/&/g, '&' + 'amp;')
+  .replace(/</g, '&' + 'lt;')
+  .replace(/>/g, '&' + 'gt;')
+  .replace(/"/g, '&' + 'quot;')
+  .replace(/'/g, '&' + '#39;');
 
 const t = (key, lang) => {
   const s = site.strings || {};
@@ -116,4 +119,67 @@ function normalizeProjects() {
     .filter((p) => p && !p.hidden && (p.title_ka || p.title_en));
   list.sort((a, b) => String(b.date || '9999').localeCompare(String(a.date || '9999')) || a._i - b._i);
   for (const p of list) {
-    let s = slugify(p.slug) || slugify(p.title_en) || slugify(
+    let s = slugify(p.slug) || slugify(p.title_en) || slugify(p.title_ka) || `project-${p._i + 1}`;
+    const base = s;
+    let n = 2;
+    while (used.has(s)) s = `${base}-${n++}`;
+    used.add(s);
+    p._slug = s;
+    p.gallery = (Array.isArray(p.gallery) ? p.gallery : []).filter(Boolean);
+    p._videos = collectVideos(p);
+  }
+  return list;
+}
+const projects = normalizeProjects();
+
+/* ---------------- images (optional resize with sharp) ---------------- */
+const thumbs = new Map();
+async function makeThumbs() {
+  let sharp;
+  try { sharp = require('sharp'); } catch (e) { console.log('sharp not installed — original images are used'); return; }
+  const wanted = new Set();
+  for (const p of projects) {
+    if (p.image) wanted.add(p.image);
+    p.gallery.forEach((g) => wanted.add(g));
+  }
+  for (const f of (site.films || [])) {
+    if (f.image) wanted.add(f.image);
+  }
+  if (site.services_section && site.services_section.image) wanted.add(site.services_section.image);
+  for (const src of wanted) {
+    if (!/^\/images\//.test(src) || !/\.(jpe?g|png|webp)$/i.test(src)) continue;
+    const input = path.join(ROOT, decodeURIComponent(src));
+    if (!fs.existsSync(input)) continue;
+    const name = path.basename(src).replace(/\.[^.]+$/, '');
+    for (const w of [800, 1600]) {
+      const rel = `/images/_w/${name}-${w}.webp`;
+      try {
+        fs.mkdirSync(path.join(OUT, 'images/_w'), { recursive: true });
+        await sharp(input).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(OUT, rel));
+        thumbs.set(`${src}|${w}`, rel);
+      } catch (e) { console.warn('resize failed:', src, e.message); }
+    }
+  }
+}
+const img = (src, w = 800) => thumbs.get(`${src}|${w}`) || src;
+
+/* ---------------- layout ---------------- */
+const HEADER_NAV = [
+  ['films', '/films/'],
+  ['projects', '/projects/'],
+  ['services', '/services/'],
+];
+
+const FOOTER_PAGES = [
+  ['home', '/'],
+  ['films', '/films/'],
+  ['projects', '/projects/'],
+  ['services', '/services/'],
+  ['news', '/news/'],
+  ['contact', '/contact/'],
+];
+
+function layout(lang, o) {
+  const other = lang === 'ka' ? 'en' : 'ka';
+  const canonical = abs(url(lang, o.path));
+  const heroTitle = pick(site.hero,
