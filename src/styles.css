@@ -223,3 +223,117 @@ html[lang^="ka"] .eyebrow, html[lang^="ka"] .contact-list strong, html[lang^="ka
 .news-card__img { margin: 14px 0 18px; border-radius: var(--radius); overflow: hidden; }
 .news-card__img img { width: 100%; max-height: 360px; object-fit: cover; }
 .badge-video { position: absolute; top: 10px; right: 10px; background: rgba(41, 43, 123, 0.9); color: #fff; font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+/* Header phone on blue background */
+.header-phone--blue {
+  background: #1856a3;
+  color: #ffffff !important;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.header-phone--blue:hover {
+  background: #102a4c;
+}
+
+/* About single partner image */
+.about-partner-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-partner-photo img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Symmetric photo next to services list */
+.services-side-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* Brand country label under logo */
+.brands__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.brands__country {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #55657d;
+  text-align: center;
+}
+
+/* Natural image size on News page */
+.news-card__img--natural img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Film detail modal popup ("გაიგე მეტი") */
+.film-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.film-modal[hidden] {
+  display: none;
+}
+
+.film-modal__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.film-modal__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.film-modal__media {
+  margin-bottom: 18px;
+}
+
+.film-modal__media img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
