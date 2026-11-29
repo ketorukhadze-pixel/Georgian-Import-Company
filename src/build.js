@@ -16,8 +16,24 @@ const PREFIX = { ka: '', en: '/en' };
 const HTML_LANG = { ka: 'ka', en: 'en' };
 const OG_LOCALE = { ka: 'ka_GE', en: 'en_US' };
 
-const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
-const rawProjects = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/projects.json'), 'utf8'));
+const parseJsonLenient = (filePath) => {
+  const src = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+  let out = '', inStr = false, escChar = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i], code = ch.charCodeAt(0);
+    if (escChar) { out += ch; escChar = false; continue; }
+    if (ch === '\\' && inStr) { out += ch; escChar = true; continue; }
+    if (ch === '"') { inStr = !inStr; out += ch; continue; }
+    if (inStr && code < 32) {
+      out += ch === '\n' ? '\\n' : ch === '\r' ? '' : ch === '\t' ? '\\t' : ' ';
+      continue;
+    }
+    out += ch;
+  }
+  return JSON.parse(out);
+};
+const site = parseJsonLenient(path.join(ROOT, 'data/site.json'));
+const rawProjects = parseJsonLenient(path.join(ROOT, 'content/projects.json'));
 const ASSET_V = Date.now().toString(36);
 
 /* ---------------- helpers ---------------- */
