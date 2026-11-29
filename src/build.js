@@ -1,8 +1,8 @@
 /**
- * GIC — სტატიკური საიტის აწყობა.
- * კითხულობს content/projects.json და data/site.json-ს (Pages CMS-იდან),
- * ქმნის dist/ საქაღალდეს: ქართული — /, ინგლისური — /en/.
- * გაშვება: node src/build.js
+- GIC — სტატიკური საიტის აწყობა.
+- კითხულობს content/projects.json და data/site.json-ს (Pages CMS-იდან),
+- ქმნის dist/ საქაღალდეს: ქართული — /, ინგლისური — /en/.
+- გაშვება: node src/build.js
  */
 'use strict';
 const fs = require('fs');
@@ -16,8 +16,43 @@ const PREFIX = { ka: '', en: '/en' };
 const HTML_LANG = { ka: 'ka', en: 'en' };
 const OG_LOCALE = { ka: 'ka_GE', en: 'en_US' };
 
-const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
-const rawProjects = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/projects.json'), 'utf8'));
+const parseCleanJson = (filePath) => {
+  const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+  let out = '';
+  let inStr = false;
+  let escMode = false;
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    const code = ch.charCodeAt(0);
+    if (escMode) {
+      out += ch;
+      escMode = false;
+      continue;
+    }
+    if (ch === '\\' && inStr) {
+      out += ch;
+      escMode = true;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = !inStr;
+      out += ch;
+      continue;
+    }
+    if (inStr && code < 32) {
+      if (ch === '\n') out += '\\n';
+      else if (ch === '\r') out += '';
+      else if (ch === '\t') out += '\\t';
+      else out += ' ';
+      continue;
+    }
+    out += ch;
+  }
+  return JSON.parse(out);
+};
+
+const site = parseCleanJson(path.join(ROOT, 'data/site.json'));
+const rawProjects = parseCleanJson(path.join(ROOT, 'content/projects.json'));
 const ASSET_V = Date.now().toString(36);
 
 /* ---------------- helpers ---------------- */
@@ -33,23 +68,7 @@ const esc = (s) => {
 
 const t = (key, lang) => {
   const s = site.strings || {};
-  const val = s[`${key}_${lang}`];
-  if (val && String(val).trim()) return String(val);
-  if (s[key] && typeof s[key] === 'object' && s[key][lang]) return s[key][lang];
-  return s[`${key}_ka`] || s[`${key}_en`] || key;
-};
-
-const pick = (obj, base, lang) => {
-  if (!obj) return '';
-  const v = obj[`${base}_${lang}`];
-  return v && String(v).trim() ? v : obj[`${base}_ka`] || obj[`${base}_en`] || '';
-};
-
-const formatInline = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-
-const paragraphs = (text) => String(text || '')
-  .split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean)
-  .map((p) => `<p>${formatInline(p)}</p>`).join('\n');
+  const val = s[`${key}_${lang}`]; if (val && String(val).trim()) return String(val); if (s[key] && typeof s[key] === 'object' && s[key][lang]) return s[key][lang]; return s[`${key}_ka`] || s[`${key}_en`] \vert{}\vert{} key; };  const pick = (obj, base, lang) => { if (!obj) return ''; const v = obj[`${base}_${lang}`]; return v && String(v).trim() ? v : obj[`${base}_ka`] || obj[`${base}_en`] \vert{}\vert{} ''; };  const formatInline = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');  const paragraphs = (text) => String(text \vert{}\vert{} '') .split(/\n\s*\n\vert{}\n/).map((p) => p.trim()).filter(Boolean) .map((p) => `<p>${formatInline(p)}</p>`).join('\n');
 
 const trimWords = (s, n) => {
   const w = String(s || '').replace(/\s+/g, ' ').trim().split(' ');
@@ -85,9 +104,7 @@ function parseEmbedUrl(rawUrl) {
   const u = String(rawUrl || '').trim();
   if (!u) return null;
   const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
-  const vimeoMatch = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+  if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`; const vimeoMatch = u.match(/vimeo\.com\/(?:video\/)?(\d+)/); if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
   return null;
 }
 
@@ -96,33 +113,8 @@ function renderVideoPlayer(src) {
   if (!clean) return '';
   const embed = parseEmbedUrl(clean);
   if (embed) {
-    return `<div class="video-box video-box--embed"><iframe src="${esc(embed)}" title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-  }
-  const safeSrc = clean.startsWith('http') || clean.startsWith('/') ? clean : `/${clean}`;
-  return `<div class="video-box"><video controls playsinline preload="metadata" src="${esc(safeSrc)}"></video></div>`;
-}
-
-function collectVideos(item) {
-  const list = [];
-  if (item && item.video_file && String(item.video_file).trim()) list.push(String(item.video_file).trim());
-  if (item && item.video_url && String(item.video_url).trim()) list.push(String(item.video_url).trim());
-  if (item && Array.isArray(item.videos)) {
-    for (const v of item.videos) {
-      if (v && String(v).trim() && !list.includes(String(v).trim())) list.push(String(v).trim());
-    }
-  }
-  return list;
-}
-
-/* ---------------- projects ---------------- */
-function normalizeProjects() {
-  const used = new Set();
-  const list = (Array.isArray(rawProjects) ? rawProjects : [])
-    .map((p, i) => ({ ...p, _i: i }))
-    .filter((p) => p && !p.hidden && (p.title_ka || p.title_en));
-  list.sort((a, b) => String(b.date || '9999').localeCompare(String(a.date || '9999')) || a._i - b._i);
-  for (const p of list) {
-    let s = slugify(p.slug) || slugify(p.title_en) || slugify(p.title_ka) || `project-${p._i + 1}`;
+    return `<div class="video-box video-box--embed"><iframe src="${esc(embed)}" title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`; } const safeSrc = clean.startsWith('http') \vert{}\vert{} clean.startsWith('/') ? clean : `/${clean}`;
+  return `<div class="video-box"><video controls playsinline preload="metadata" src="${esc(safeSrc)}"></video></div>`; }  function collectVideos(item) { const list = []; if (item && item.video_file && String(item.video_file).trim()) list.push(String(item.video_file).trim()); if (item && item.video_url && String(item.video_url).trim()) list.push(String(item.video_url).trim()); if (item && Array.isArray(item.videos)) { for (const v of item.videos) { if (v && String(v).trim() && !list.includes(String(v).trim())) list.push(String(v).trim()); } } return list; }  /* ---------------- projects ---------------- */ function normalizeProjects() { const used = new Set(); const list = (Array.isArray(rawProjects) ? rawProjects : []) .map((p, i) => ({ ...p, _i: i })) .filter((p) => p && !p.hidden && (p.title_ka \vert{}\vert{} p.title_en)); list.sort((a, b) => String(b.date \vert{}\vert{} '9999').localeCompare(String(a.date \vert{}\vert{} '9999')) \vert{}\vert{} a._i - b._i); for (const p of list) { let s = slugify(p.slug) \vert{}\vert{} slugify(p.title_en) \vert{}\vert{} slugify(p.title_ka) \vert{}\vert{} `project-${p._i + 1}`;
     const base = s;
     let n = 2;
     while (used.has(s)) s = `${base}-${n++}`;
@@ -159,12 +151,12 @@ async function makeThumbs() {
       try {
         fs.mkdirSync(path.join(OUT, 'images/_w'), { recursive: true });
         await sharp(input).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(OUT, rel));
-        thumbs.set(`${src}|${w}`, rel);
+        thumbs.set(`${src}\vert{}${w}`, rel);
       } catch (e) { console.warn('resize failed:', src, e.message); }
     }
   }
 }
-const img = (src, w = 800) => thumbs.get(`${src}|${w}`) || src;
+const img = (src, w = 800) => thumbs.get(`${src}\vert{}${w}`) || src;
 
 /* ---------------- layout ---------------- */
 const HEADER_NAV = [
@@ -247,401 +239,3 @@ ${o.head || ''}
   </div>
 </header>
 <main id="content">
-${o.body}
-</main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <img class="footer-logo" src="/assets/logo-gic-white.png" alt="GIC" width="160" height="89">
-        <p>${esc(footerAboutText)}</p>
-      </div>
-      <div>
-        <h4>${esc(t('pages', lang))}</h4>
-        <ul>${FOOTER_PAGES.map(([k, p]) => `<li><a href="${url(lang, p)}">${esc(t(k, lang))}</a></li>`).join('')}</ul>
-      </div>
-      <div>
-        <h4>${esc(t('contact', lang))}</h4>
-        <ul>
-          <li><a href="${telHref()}">${esc(c.phone || '')}</a></li>
-          <li><a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a></li>
-          <li><a href="${esc(c.map || '#')}" target="_blank" rel="noopener">${esc(pick(c, 'address', lang))}</a></li>
-          ${socialLinks}
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">© ${new Date().getFullYear()} ${esc(t('company', lang))}. ${esc(t('rights', lang))}</div>
-  </div>
-</footer>
-<script src="/assets/main.js?v=${ASSET_V}" defer></script>
-<script>
-document.addEventListener('click', function (e) {
-  var openBtn = e.target.closest('[data-film-modal-open]');
-  if (openBtn) {
-    e.preventDefault();
-    var modal = document.getElementById(openBtn.getAttribute('data-film-modal-open'));
-    if (modal) {
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-    }
-    return;
-  }
-  if (e.target.closest('[data-film-modal-close]') || e.target.classList.contains('film-modal')) {
-    var active = e.target.closest('.film-modal') || document.querySelector('.film-modal:not([hidden])');
-    if (active) {
-      active.hidden = true;
-      document.body.style.overflow = '';
-    }
-  }
-});
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.film-modal:not([hidden])').forEach(function (m) {
-      m.hidden = true;
-    });
-    document.body.style.overflow = '';
-  }
-});
-</script>
-</body>
-</html>
-`;
-}
-
-/* ---------------- components ---------------- */
-function pageHero(lang, title, crumbs = []) {
-  const trail = [`<a href="${url(lang, '/')}">${esc(t('home', lang))}</a>`]
-    .concat(crumbs.map(([label, href]) => (href ? `<a href="${url(lang, href)}">${esc(label)}</a>` : esc(label))))
-    .join(' / ');
-  return `<section class="page-hero"><div class="container"><div class="breadcrumbs">${trail}</div><h1>${esc(title)}</h1></div></section>`;
-}
-
-function projectMeta(p, lang) {
-  const parts = [];
-  const ft = pick(p, 'film_type', lang);
-  if (ft) parts.push(ft);
-  if (p.area) parts.push(`${p.area} ${t('m2', lang)}`);
-  if (p._videos && p._videos.length) parts.push(lang === 'ka' ? 'ვიდეოთი' : 'Video');
-  return parts.join(' · ');
-}
-
-function projectCard(p, lang) {
-  const title = pick(p, 'title', lang);
-  const meta = projectMeta(p, lang);
-  const media = p.image
-    ? `<img src="${esc(img(p.image, 800))}" alt="${esc(title)}" loading="lazy">`
-    : `<div class="project-card__placeholder">${esc(title)}</div>`;
-  return `<a class="project-card" href="${url(lang, `/projects/${p._slug}/`)}">
-  <div class="project-card__media">${media}</div>
-  <div class="project-card__body">
-    ${meta ? `<div class="project-card__meta">${esc(meta)}</div>` : ''}
-    <h3>${esc(title)}</h3>
-    <p>${esc(trimWords(pick(p, 'description', lang), 20))}</p>
-  </div>
-</a>`;
-}
-
-function ctaBand(lang) {
-  const cta = site.cta || {};
-  if (cta.enabled === false) return '';
-  const c = site.contact || {};
-  return `<section class="section" style="padding-top:0"><div class="container"><div class="cta-band">
-  <div><h2>${esc(pick(cta, 'title', lang))}</h2><p>${esc(pick(cta, 'text', lang))}</p></div>
-  <div class="hero__actions" style="margin:0">
-    <a class="btn btn--primary" href="${telHref()}">${esc(c.phone || '')}</a>
-    <a class="btn btn--ghost" href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a>
-  </div>
-</div></div></section>`;
-}
-
-function filmCardWithModal(f, idx, lang) {
-  const slug = f.slug || `film-${idx}`;
-  const filmTitle = f[lang] || f.ka || f.en || '';
-  const shortDesc = pick(f, 'desc', lang);
-  const fullDetails = pick(f, 'details', lang) || shortDesc;
-  const filmImg = f.image ? img(f.image, 800) : `/assets/film-${slug}.jpg`;
-  const cover = ['smart', 'energy', 'antitheft'].includes(slug) ? '' : ' film-card__img--contain';
-  const videos = collectVideos(f);
-  const videoBadge = videos.length ? `<span class="badge-video">${lang === 'ka' ? 'ვიდეო' : 'Video'}</span>` : '';
-  const btnLabel = lang === 'ka' ? 'გაიგე მეტი' : 'Learn more';
-  const modalId = `film-modal-${lang}-${slug}-${idx}`;
-
-  return `<article class="card film-card" id="card-${esc(slug)}">
-  <div class="film-card__img${cover}"><img src="${esc(filmImg)}" alt="${esc(filmTitle)}" loading="lazy">${videoBadge}</div>
-  <div class="film-card__body">
-    <h3>${esc(filmTitle)}</h3>
-    <p>${esc(shortDesc)}</p>
-    <div style="margin-top:auto; padding-top:12px;">
-      <button type="button" class="btn btn--outline" data-film-modal-open="${esc(modalId)}">${esc(btnLabel)}</button>
-    </div>
-  </div>
-</article>
-<div class="film-modal" id="${esc(modalId)}" hidden role="dialog" aria-modal="true" aria-labelledby="${esc(modalId)}-title">
-  <div class="film-modal__dialog">
-    <button type="button" class="film-modal__close" data-film-modal-close aria-label="Close">×</button>
-    ${f.image ? `<div class="film-modal__media"><img src="${esc(f.image)}" alt="${esc(filmTitle)}"></div>` : ''}
-    <h2 id="${esc(modalId)}-title">${esc(filmTitle)}</h2>
-    <div class="entry-content">${paragraphs(fullDetails)}</div>
-  </div>
-</div>`;
-}
-
-/* ---------------- pages ---------------- */
-function homePage(lang) {
-  const c = site.contact || {};
-  const h = site.hero || {};
-  const ab = site.about || {};
-  const srvSec = site.services_section || {};
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'GIC',
-    legalName: t('company', lang),
-    url: abs(url(lang, '/')),
-    logo: abs('/assets/logo-gic.png'),
-    image: abs(h.image || '/assets/hero.jpg'),
-    telephone: c.phone,
-    email: c.email,
-    foundingDate: h.founded_year || '2013',
-    description: pick(h, 'text', lang),
-    address: { '@type': 'PostalAddress', streetAddress: pick(c, 'address', lang), addressLocality: lang === 'en' ? 'Tbilisi' : 'თბილისი', addressCountry: 'GE' },
-    sameAs: [c.facebook, c.instagram, c.linkedin].filter(Boolean),
-  };
-  const latest = projects.slice(0, 6);
-  const aboutParas = (ab[`paragraphs_${lang}`] || ab.paragraphs_ka || []);
-  const heroVideos = collectVideos(h);
-  const partnerPhoto = ab.partner_image || ab.badge_2 || ab.badge_1 || '';
-  const servicePhoto = srvSec.image || '';
-
-  const body = `
-<section class="hero hero--image" style="background-image:url('${esc(h.image || '/assets/hero.jpg')}')">
-  <div class="container"><div class="hero__inner">
-    <span class="eyebrow">${esc(pick(h, 'eyebrow', lang))}</span>
-    <h1>${esc(pick(h, 'title', lang))}</h1>
-    <p>${esc(pick(h, 'text', lang))}</p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="${url(lang, '/contact/')}">${esc(pick(h, 'cta_primary', lang))}</a>
-      <a class="btn btn--ghost" href="${url(lang, '/projects/')}">${esc(pick(h, 'cta_secondary', lang))}</a>
-    </div>
-    ${heroVideos.length ? `<div class="hero__media">${renderVideoPlayer(heroVideos[0])}</div>` : ''}
-  </div></div>
-</section>
-
-<section class="section"><div class="container split">
-  <div>
-    <span class="eyebrow">${esc(pick(ab, 'eyebrow', lang))}</span>
-    <h2>${esc(pick(ab, 'title', lang))}</h2>
-    <div class="entry-content">${aboutParas.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-  </div>
-  ${partnerPhoto ? `<div class="about-partner-photo"><img src="${esc(partnerPhoto)}" alt="Official Partner" loading="lazy"></div>` : ''}
-</div></section>
-
-<section class="section section--alt"><div class="container">
-  <div class="section__head">
-    <div><span class="eyebrow">${esc(t('films_eyebrow', lang))}</span><h2>${esc(t('films_title', lang))}</h2></div>
-  </div>
-  <div class="grid grid--3">${(site.films || []).map((f, idx) => filmCardWithModal(f, idx, lang)).join('')}</div>
-</div></section>
-
-${latest.length ? `<section class="section"><div class="container">
-  <div class="section__head">
-    <div><span class="eyebrow">${esc(t('projects_eyebrow', lang))}</span><h2>${esc(t('projects', lang))}</h2></div>
-    <a class="btn btn--outline" href="${url(lang, '/projects/')}">${esc(t('all_projects', lang))}</a>
-  </div>
-  <div class="grid grid--3">${latest.map((p) => projectCard(p, lang)).join('')}</div>
-</div></section>` : ''}
-
-<section class="section section--alt"><div class="container split" style="align-items:center">
-  <div>
-    ${servicePhoto ? `<div class="services-side-photo"><img src="${esc(img(servicePhoto, 800))}" alt="${esc(t('services_title', lang))}" loading="lazy"></div>` : ''}
-  </div>
-  <div>
-    <span class="eyebrow">${esc(t('services_eyebrow', lang))}</span>
-    <h2>${esc(t('services_title', lang))}</h2>
-    <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
-  </div>
-</div></section>
-
-<section class="section" style="padding-bottom:40px"><div class="container">
-  <div class="section__head"><h2>${esc(t('brands_title', lang))}</h2></div>
-  <div class="brands">${(site.brands || []).map((b) => {
-    const slug = Array.isArray(b) ? b[0] : (b.slug || '');
-    const name = Array.isArray(b) ? b[1] : (b.name || '');
-    const logo = Array.isArray(b) ? `/assets/brand-${b[0]}.png` : (b.logo || `/assets/brand-${slug}.png`);
-    const country = Array.isArray(b) ? '' : pick(b, 'country', lang);
-    return `<div class="brands__item">
-      <img src="${esc(logo)}" alt="${esc(name)}" loading="lazy">
-      ${country ? `<span class="brands__country">${esc(country)}</span>` : ''}
-    </div>`;
-  }).join('')}</div>
-</div></section>
-
-${ctaBand(lang)}`;
-  return layout(lang, {
-    path: '/', section: '', body,
-    head: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
-  });
-}
-
-function servicesPage(lang) {
-  const srvSec = site.services_section || {};
-  const servicePhoto = srvSec.image || '';
-  const body = `${pageHero(lang, t('services', lang))}
-<section class="section"><div class="container split" style="align-items:center">
-  <div>
-    ${servicePhoto ? `<div class="services-side-photo"><img src="${esc(img(servicePhoto, 800))}" alt="${esc(t('services', lang))}" loading="lazy"></div>` : `<div class="entry-content"><p>${esc(t('services_intro', lang))}</p></div>`}
-  </div>
-  <ul class="check-list" style="columns:1">${(site.services || []).map((s) => `<li>${esc(s[lang] || s.ka || '')}</li>`).join('')}</ul>
-</div></section>
-${ctaBand(lang)}`;
-  return layout(lang, { path: '/services/', section: 'services', title: t('services', lang), description: t('services_intro', lang), body });
-}
-
-function filmsPage(lang) {
-  const body = `${pageHero(lang, t('films', lang))}
-<section class="section"><div class="container">
-  <div class="entry-content" style="margin-bottom:40px"><p>${esc(t('films_intro', lang))}</p></div>
-  <div class="grid grid--3">${(site.films || []).map((f, idx) => filmCardWithModal(f, idx, lang)).join('')}</div>
-</div></section>
-${ctaBand(lang)}`;
-  return layout(lang, { path: '/films/', section: 'films', title: t('films', lang), description: t('films_intro', lang), body });
-}
-
-function projectsPage(lang) {
-  const body = `${pageHero(lang, t('projects', lang))}
-<section class="section"><div class="container">
-  <div class="entry-content" style="margin-bottom:34px"><p>${esc(t('projects_intro', lang))}</p></div>
-  ${projects.length ? `<div class="grid grid--3">${projects.map((p) => projectCard(p, lang)).join('')}</div>` : `<p>${esc(t('no_posts', lang))}</p>`}
-</div></section>
-${ctaBand(lang)}`;
-  return layout(lang, { path: '/projects/', section: 'projects', title: t('projects', lang), description: t('projects_intro', lang), body });
-}
-
-function projectPage(p, lang) {
-  const title = pick(p, 'title', lang);
-  const facts = [
-    ['client', p.client],
-    ['film_type', pick(p, 'film_type', lang)],
-    ['area', p.area ? `${p.area} ${t('m2', lang)}` : ''],
-    ['year', p.year],
-  ].filter(([, v]) => v);
-  const others = projects.filter((x) => x !== p).slice(0, 3);
-  const gallery = p.gallery.length ? `<h2 style="margin-top:40px">${esc(t('gallery', lang))}</h2>
-<div class="gallery">${p.gallery.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(img(g, 800))}" alt="${esc(title)}" loading="lazy"></a>`).join('')}</div>` : '';
-  const videosBlock = (p._videos && p._videos.length)
-    ? `<h2 style="margin-top:40px">${esc(t('videos', lang))}</h2><div class="media-videos">${p._videos.map(renderVideoPlayer).join('')}</div>`
-    : '';
-  const body = `${pageHero(lang, title, [[t('projects', lang), '/projects/'], [title]])}
-<section class="section"><div class="container">
-  ${facts.length ? `<dl class="project-facts">${facts.map(([k, v]) => `<div><dt>${esc(t(k, lang))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-  ${p.image ? `<div class="project-cover"><img src="${esc(img(p.image, 1600))}" alt="${esc(title)}"></div>` : ''}
-  <div class="entry-content">${paragraphs(pick(p, 'description', lang))}</div>
-  ${videosBlock}
-  ${gallery}
-</div></section>
-${others.length ? `<section class="section section--alt"><div class="container">
-  <div class="section__head"><h2>${esc(t('other_projects', lang))}</h2><a class="btn btn--outline" href="${url(lang, '/projects/')}">${esc(t('all_projects', lang))}</a></div>
-  <div class="grid grid--3">${others.map((x) => projectCard(x, lang)).join('')}</div>
-</div></section>` : ''}`;
-  return layout(lang, {
-    path: `/projects/${p._slug}/`, section: 'projects', title,
-    description: pick(p, 'description', lang), image: p.image ? img(p.image, 1600) : '', body,
-  });
-}
-
-function newsPage(lang) {
-  const items = (site.news || []).map((n) => {
-    const nTitle = pick(n, 'title', lang) || (n.title && n.title[lang]) || '';
-    const nBody = n[`body_${lang}`] || n.body_ka || (n.body && n.body[lang]) || [];
-    const vids = collectVideos(n);
-    const imgHtml = n.image ? `<div class="news-card__img news-card__img--natural"><img src="${esc(n.image)}" alt="${esc(nTitle)}" loading="lazy"></div>` : '';
-    const vidHtml = vids.length ? `<div class="media-videos">${vids.map(renderVideoPlayer).join('')}</div>` : '';
-    return `<article class="card" style="margin-bottom:22px">
-  <div class="post-meta">${esc(n.date || '')}</div>
-  <h2 style="font-size:1.4rem">${esc(nTitle)}</h2>
-  ${imgHtml}
-  <div class="entry-content">${nBody.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-  ${vidHtml}
-</article>`;
-  }).join('');
-  const body = `${pageHero(lang, t('news', lang))}
-<section class="section"><div class="container" style="max-width:860px">${items || `<p>${esc(t('no_posts', lang))}</p>`}</div></section>`;
-  return layout(lang, { path: '/news/', section: 'news', title: t('news', lang), description: t('news_intro', lang), body });
-}
-
-function contactPage(lang) {
-  const c = site.contact || {};
-  const addr = pick(c, 'address', lang);
-  const body = `${pageHero(lang, t('contact', lang))}
-<section class="section"><div class="container split" style="align-items:start">
-  <div>
-    <div class="entry-content"><p>${esc(t('contact_intro', lang))}</p></div>
-    <ul class="contact-list">
-      <li><strong>${esc(t('phone', lang))}</strong><a href="${telHref()}">${esc(c.phone || '')}</a></li>
-      <li><strong>${esc(t('email', lang))}</strong><a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a></li>
-      <li><strong>${esc(t('address', lang))}</strong><a href="${esc(c.map || '#')}" target="_blank" rel="noopener">${esc(addr)}</a></li>
-    </ul>
-  </div>
-  <iframe class="map-embed" loading="lazy" title="${esc(t('open_map', lang))}" src="https://www.google.com/maps?q=${encodeURIComponent(c.address_en || addr)}&output=embed"></iframe>
-</div></section>`;
-  return layout(lang, { path: '/contact/', section: 'contact', title: t('contact', lang), description: `${t('contact_intro', lang)} ${c.phone || ''}, ${c.email || ''}`, body });
-}
-
-function notFoundPage() {
-  const lang = 'ka';
-  const body = `<section class="section"><div class="container" style="text-align:center;max-width:640px">
-  <h1>404</h1><h2>${esc(t('not_found', 'ka'))} / ${esc(t('not_found', 'en'))}</h2>
-  <p>${esc(t('not_found_text', 'ka'))}</p>
-  <a class="btn btn--primary" href="/">${esc(t('home', 'ka'))}</a> <a class="btn btn--outline" href="/en/">Home</a>
-</div></section>`;
-  return layout(lang, { path: '/404/', title: '404', body }).replace('<head>', '<head>\n<meta name="robots" content="noindex">');
-}
-
-/* ---------------- build ---------------- */
-async function build() {
-  fs.rmSync(OUT, { recursive: true, force: true });
-  fs.mkdirSync(OUT, { recursive: true });
-
-  copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
-  copyDir(path.join(ROOT, 'images'), path.join(OUT, 'images'));
-  fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(OUT, 'assets/styles.css'));
-  fs.copyFileSync(path.join(__dirname, 'main.js'), path.join(OUT, 'assets/main.js'));
-  await makeThumbs();
-
-  const paths = ['/', '/services/', '/films/', '/projects/', '/news/', '/contact/'];
-  for (const lang of LANGS) {
-    const base = PREFIX[lang];
-    write(`${base}/index.html`, homePage(lang));
-    write(`${base}/services/index.html`, servicesPage(lang));
-    write(`${base}/films/index.html`, filmsPage(lang));
-    write(`${base}/projects/index.html`, projectsPage(lang));
-    write(`${base}/news/index.html`, newsPage(lang));
-    write(`${base}/contact/index.html`, contactPage(lang));
-    for (const p of projects) write(`${base}/projects/${p._slug}/index.html`, projectPage(p, lang));
-  }
-  write('404.html', notFoundPage());
-
-  const all = paths.concat(projects.map((p) => `/projects/${p._slug}/`));
-  const today = new Date().toISOString().slice(0, 10);
-  const entries = [];
-  for (const p of all) {
-    for (const lang of LANGS) {
-      entries.push(`  <url>
-    <loc>${abs(url(lang, p))}</loc>
-    <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="ka" href="${abs(url('ka', p))}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${abs(url('en', p))}"/>
-  </url>`);
-    }
-  }
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entries.join('\n')}
-</urlset>
-`);
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-
-  console.log(`Built ${projects.length} projects × ${LANGS.length} languages → dist/`);
-}
-
-build().catch((e) => { console.error(e); process.exit(1); });
