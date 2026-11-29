@@ -33,8 +33,34 @@ const parseJsonLenient = (filePath) => {
   return JSON.parse(out);
 };
 
-const site = parseJsonLenient(path.join(ROOT, 'data/site.json'));
-const rawProjects = parseJsonLenient(path.join(ROOT, 'content/projects.json'));
+const readJsonIfExists = (rel, fallback) => {
+  const full = path.join(ROOT, rel);
+  return fs.existsSync(full) ? parseJsonLenient(full) : fallback;
+};
+
+const baseSite = readJsonIfExists('data/site.json', {});
+const homeData = readJsonIfExists('content/home.json', {});
+const servicesData = readJsonIfExists('content/services.json', {});
+const contactData = readJsonIfExists('content/contact.json', {});
+const filmsData = readJsonIfExists('content/films.json', null);
+const brandsData = readJsonIfExists('content/brands.json', null);
+const newsData = readJsonIfExists('content/news.json', null);
+
+const site = {
+  ...baseSite,
+  hero: homeData.hero || baseSite.hero || {},
+  about: homeData.about || baseSite.about || {},
+  services_section: { image: servicesData.image != null ? servicesData.image : (baseSite.services_section && baseSite.services_section.image) || '' },
+  services: Array.isArray(servicesData.items) ? servicesData.items : (baseSite.services || []),
+  films: Array.isArray(filmsData) ? filmsData : (baseSite.films || []),
+  brands: Array.isArray(brandsData) ? brandsData : (baseSite.brands || []),
+  news: Array.isArray(newsData) ? newsData : (baseSite.news || []),
+  contact: contactData.contact || baseSite.contact || {},
+  cta: contactData.cta || baseSite.cta || {},
+  strings: baseSite.strings || {},
+};
+
+const rawProjects = readJsonIfExists('content/projects.json', []);
 const ASSET_V = Date.now().toString(36);
 
 /* ---------------- helpers ---------------- */

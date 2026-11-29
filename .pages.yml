@@ -65,10 +65,130 @@ content:
         label: დამალვა საიტიდან
         type: boolean
 
-  - name: site_config
-    label: საიტის მოდულები და ტექსტები
+  - name: news
+    label: სიახლეები (News)
     type: file
-    path: data/site.json
+    path: content/news.json
+    format: json
+    list: true
+    fields:
+      - name: date
+        label: თარიღი / წელი
+        type: string
+      - name: title_ka
+        label: სათაური (ქართ.)
+        type: string
+        required: true
+      - name: title_en
+        label: Title (English)
+        type: string
+      - name: image
+        label: სიახლის ფოტო / სერტიფიკატი
+        type: image
+      - name: video_file
+        label: ვიდეო ფაილი (არასავალდებულო)
+        type: file
+      - name: video_url
+        label: ვიდეო ბმული (არასავალდებულო)
+        type: string
+      - name: body_ka
+        label: ტექსტი — აბზაცები (ქართ.)
+        type: text
+        list: true
+      - name: body_en
+        label: Body — Paragraphs (English)
+        type: text
+        list: true
+
+  - name: films
+    label: დამცავი ფირები (Films)
+    type: file
+    path: content/films.json
+    format: json
+    list: true
+    fields:
+      - name: slug
+        label: Slug (მაგ. smart, energy, facade)
+        type: string
+      - name: ka
+        label: დასახელება (ქართ.)
+        type: string
+        required: true
+      - name: en
+        label: Name (English)
+        type: string
+      - name: image
+        label: ფოტო
+        type: image
+      - name: desc_ka
+        label: მოკლე აღწერა ბარათზე (ქართ.)
+        type: text
+      - name: desc_en
+        label: Short Description on Card (English)
+        type: text
+      - name: details_ka
+        label: დეტალური ინფორმაცია — „გაიგე მეტი“ ფანჯარა (ქართ.)
+        type: rich-text
+      - name: details_en
+        label: Detailed Info — "Learn more" Modal (English)
+        type: rich-text
+      - name: video_file
+        label: ვიდეო ფაილი (არასავალდებულო)
+        type: file
+      - name: video_url
+        label: ვიდეო ბმული (YouTube / Vimeo / MP4)
+        type: string
+
+  - name: services
+    label: მომსახურება (Services)
+    type: file
+    path: content/services.json
+    format: json
+    fields:
+      - name: image
+        label: მომსახურების სექციის ფოტო (მარცხნივ)
+        type: image
+      - name: items
+        label: მომსახურების ჩამონათვალი
+        type: object
+        list: true
+        fields:
+          - name: ka
+            label: მომსახურება (ქართ.)
+            type: string
+            required: true
+          - name: en
+            label: Service (English)
+            type: string
+
+  - name: brands
+    label: პარტნიორი ბრენდები (Brands)
+    type: file
+    path: content/brands.json
+    format: json
+    list: true
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+      - name: name
+        label: ბრენდის სახელი
+        type: string
+        required: true
+      - name: logo
+        label: ბრენდის ლოგო
+        type: image
+      - name: country_ka
+        label: ტექსტი / ქვეყანა ლოგოს ქვემოთ (ქართ.)
+        type: string
+      - name: country_en
+        label: Text / Country under logo (English)
+        type: string
+
+  - name: home
+    label: მთავარი და ჩვენს შესახებ (Home & About)
+    type: file
+    path: content/home.json
     format: json
     fields:
       - name: hero
@@ -146,117 +266,14 @@ content:
             label: პარტნიორის ფოტო / ბეჭედი
             type: image
 
-      - name: services_section
-        label: მომსახურების სექციის ფოტო (მარცხნივ)
-        type: object
-        fields:
-          - name: image
-            label: მომსახურების ფოტო
-            type: image
-
-      - name: films
-        label: დამცავი ფირები (Films)
-        type: object
-        list: true
-        fields:
-          - name: slug
-            label: Slug (მაგ. smart, energy, facade)
-            type: string
-          - name: ka
-            label: დასახელება (ქართ.)
-            type: string
-          - name: en
-            label: Name (English)
-            type: string
-          - name: image
-            label: ფოტო
-            type: image
-          - name: desc_ka
-            label: მოკლე აღწერა ბარათზე (ქართ.)
-            type: text
-          - name: desc_en
-            label: Short Description on Card (English)
-            type: text
-          - name: details_ka
-            label: დეტალური ინფორმაცია — „გაიგე მეტი“ ფანჯარა (ქართ.)
-            type: rich-text
-          - name: details_en
-            label: Detailed Info — "Learn more" Modal (English)
-            type: rich-text
-          - name: video_file
-            label: ვიდეო ფაილი (არასავალდებულო)
-            type: file
-          - name: video_url
-            label: ვიდეო ბმული (YouTube / Vimeo / MP4)
-            type: string
-
-      - name: services
-        label: მომსახურების ჩამონათვალი (Services)
-        type: object
-        list: true
-        fields:
-          - name: ka
-            label: მომსახურება (ქართ.)
-            type: string
-          - name: en
-            label: Service (English)
-            type: string
-
-      - name: brands
-        label: პარტნიორი ბრენდები (Brands)
-        type: object
-        list: true
-        fields:
-          - name: slug
-            label: Slug
-            type: string
-          - name: name
-            label: ბრენდის სახელი
-            type: string
-          - name: logo
-            label: ბრენდის ლოგო
-            type: image
-          - name: country_ka
-            label: ტექსტი / ქვეყანა ლოგოს ქვემოთ (ქართ.)
-            type: string
-          - name: country_en
-            label: Text / Country under logo (English)
-            type: string
-
-      - name: news
-        label: სიახლეები (News)
-        type: object
-        list: true
-        fields:
-          - name: date
-            label: თარიღი / წელი
-            type: string
-          - name: title_ka
-            label: სათაური (ქართ.)
-            type: string
-          - name: title_en
-            label: Title (English)
-            type: string
-          - name: image
-            label: სიახლის ფოტო / სერტიფიკატი
-            type: image
-          - name: video_file
-            label: სიახლის ვიდეო ფაილი (არასავალდებულო)
-            type: file
-          - name: video_url
-            label: სიახლის ვიდეო ბმული (არასავალდებულო)
-            type: string
-          - name: body_ka
-            label: ტექსტი — აბზაცები (ქართ.)
-            type: text
-            list: true
-          - name: body_en
-            label: Body — Paragraphs (English)
-            type: text
-            list: true
-
+  - name: contact
+    label: კონტაქტი და ქვედა ბანერი (Contact & CTA)
+    type: file
+    path: content/contact.json
+    format: json
+    fields:
       - name: contact
-        label: კონტაქტი და სოც. ქსელები
+        label: საკონტაქტო ინფორმაცია
         type: object
         fields:
           - name: phone
@@ -286,9 +303,8 @@ content:
           - name: whatsapp
             label: WhatsApp ბმული
             type: string
-
       - name: cta
-        label: CTA ბლოკი (ქვედა მოწოდების ბანერი)
+        label: ქვედა მოწოდების ბანერი (CTA)
         type: object
         fields:
           - name: enabled
@@ -306,242 +322,3 @@ content:
           - name: text_en
             label: Text (English)
             type: text
-
-      - name: strings
-        label: ინტერფეისისა და სექციების ტექსტები
-        type: object
-        fields:
-          - name: home_ka
-            label: მთავარი (ქართ.)
-            type: string
-          - name: home_en
-            label: Home (English)
-            type: string
-          - name: films_ka
-            label: დამცავი ფირები (ქართ.)
-            type: string
-          - name: films_en
-            label: Window films (English)
-            type: string
-          - name: projects_ka
-            label: შესრულებული პროექტები (ქართ.)
-            type: string
-          - name: projects_en
-            label: Completed projects (English)
-            type: string
-          - name: services_ka
-            label: მომსახურება (ქართ.)
-            type: string
-          - name: services_en
-            label: Services (English)
-            type: string
-          - name: news_ka
-            label: სიახლეები (ქართ.)
-            type: string
-          - name: news_en
-            label: News (English)
-            type: string
-          - name: contact_ka
-            label: კონტაქტი (ქართ.)
-            type: string
-          - name: contact_en
-            label: Contact (English)
-            type: string
-          - name: films_eyebrow_ka
-            label: ფირების Eyebrow (ქართ.)
-            type: string
-          - name: films_eyebrow_en
-            label: Films Eyebrow (English)
-            type: string
-          - name: films_title_ka
-            label: ფირების სექციის სათაური (ქართ.)
-            type: string
-          - name: films_title_en
-            label: Films Section Title (English)
-            type: string
-          - name: films_intro_ka
-            label: ფირების გვერდის შესავალი (ქართ.)
-            type: text
-          - name: films_intro_en
-            label: Films Page Intro (English)
-            type: text
-          - name: services_eyebrow_ka
-            label: სერვისების Eyebrow (ქართ.)
-            type: string
-          - name: services_eyebrow_en
-            label: Services Eyebrow (English)
-            type: string
-          - name: services_title_ka
-            label: სერვისების სათაური (ქართ.)
-            type: string
-          - name: services_title_en
-            label: Services Title (English)
-            type: string
-          - name: services_intro_ka
-            label: სერვისების გვერდის შესავალი (ქართ.)
-            type: text
-          - name: services_intro_en
-            label: Services Page Intro (English)
-            type: text
-          - name: projects_eyebrow_ka
-            label: პროექტების Eyebrow (ქართ.)
-            type: string
-          - name: projects_eyebrow_en
-            label: Projects Eyebrow (English)
-            type: string
-          - name: projects_intro_ka
-            label: პროექტების გვერდის შესავალი (ქართ.)
-            type: text
-          - name: projects_intro_en
-            label: Projects Page Intro (English)
-            type: text
-          - name: brands_title_ka
-            label: ბრენდების სექციის სათაური (ქართ.)
-            type: string
-          - name: brands_title_en
-            label: Brands Section Title (English)
-            type: string
-          - name: news_intro_ka
-            label: სიახლეების შესავალი (ქართ.)
-            type: text
-          - name: news_intro_en
-            label: News Intro (English)
-            type: text
-          - name: contact_intro_ka
-            label: კონტაქტის შესავალი (ქართ.)
-            type: text
-          - name: contact_intro_en
-            label: Contact Intro (English)
-            type: text
-          - name: all_projects_ka
-            label: ყველა პროექტი (ქართ.)
-            type: string
-          - name: all_projects_en
-            label: All projects (English)
-            type: string
-          - name: read_more_ka
-            label: გაიგე მეტი (ქართ.)
-            type: string
-          - name: read_more_en
-            label: Learn more (English)
-            type: string
-          - name: gallery_ka
-            label: ფოტოები / გალერეა (ქართ.)
-            type: string
-          - name: gallery_en
-            label: Photos / Gallery (English)
-            type: string
-          - name: videos_ka
-            label: ვიდეოები (ქართ.)
-            type: string
-          - name: videos_en
-            label: Videos (English)
-            type: string
-          - name: footer_about_ka
-            label: ფუტერის ტექსტი (ქართ.)
-            type: text
-          - name: footer_about_en
-            label: Footer Text (English)
-            type: text
-          - name: company_ka
-            label: კომპანიის სახელი (ქართ.)
-            type: string
-          - name: company_en
-            label: Company Name (English)
-            type: string
-          - name: rights_ka
-            label: საავტორო უფლება (ქართ.)
-            type: string
-          - name: rights_en
-            label: All rights reserved (English)
-            type: string
-          - name: pages_ka
-            label: გვერდები — ფუტერის სათაური (ქართ.)
-            type: string
-          - name: pages_en
-            label: Pages — Footer Heading (English)
-            type: string
-          - name: menu_ka
-            label: მენიუ (ქართ.)
-            type: string
-          - name: menu_en
-            label: Menu (English)
-            type: string
-          - name: other_projects_ka
-            label: სხვა პროექტები (ქართ.)
-            type: string
-          - name: other_projects_en
-            label: Other projects (English)
-            type: string
-          - name: no_posts_ka
-            label: ცარიელი სიის ტექსტი (ქართ.)
-            type: string
-          - name: no_posts_en
-            label: Empty list text (English)
-            type: string
-          - name: phone_ka
-            label: ტელეფონი (ქართ.)
-            type: string
-          - name: phone_en
-            label: Phone (English)
-            type: string
-          - name: email_ka
-            label: ელ-ფოსტა (ქართ.)
-            type: string
-          - name: email_en
-            label: Email (English)
-            type: string
-          - name: address_ka
-            label: მისამართი (ქართ.)
-            type: string
-          - name: address_en
-            label: Address (English)
-            type: string
-          - name: open_map_ka
-            label: რუკაზე ნახვა (ქართ.)
-            type: string
-          - name: open_map_en
-            label: View on map (English)
-            type: string
-          - name: client_ka
-            label: დამკვეთი (ქართ.)
-            type: string
-          - name: client_en
-            label: Client (English)
-            type: string
-          - name: film_type_ka
-            label: ფირის ტიპი (ქართ.)
-            type: string
-          - name: film_type_en
-            label: Film type (English)
-            type: string
-          - name: area_ka
-            label: ფართობი (ქართ.)
-            type: string
-          - name: area_en
-            label: Area (English)
-            type: string
-          - name: year_ka
-            label: წელი (ქართ.)
-            type: string
-          - name: year_en
-            label: Year (English)
-            type: string
-          - name: m2_ka
-            label: კვადრატული მეტრის აღნიშვნა (ქართ.)
-            type: string
-          - name: m2_en
-            label: Square meter unit (English)
-            type: string
-          - name: not_found_ka
-            label: 404 სათაური (ქართ.)
-            type: string
-          - name: not_found_en
-            label: 404 Title (English)
-            type: string
-          - name: not_found_text_ka
-            label: 404 ტექსტი (ქართ.)
-            type: string
-          - name: not_found_text_en
-            label: 404 Text (English)
-            type: string

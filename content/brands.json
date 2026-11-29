@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "haverkamp",
+    "name": "HAVERKAMP",
+    "logo": "/assets/brand-haverkamp.png",
+    "country_ka": "გერმანია",
+    "country_en": "Germany"
+  },
+  {
+    "slug": "opalfilm",
+    "name": "OPALFILM",
+    "logo": "/assets/brand-opalfilm.png",
+    "country_ka": "გერმანია",
+    "country_en": "Germany"
+  },
+  {
+    "slug": "sabiana",
+    "name": "SABIANA",
+    "logo": "/assets/brand-sabiana.png",
+    "country_ka": "იტალია",
+    "country_en": "Italy"
+  },
+  {
+    "slug": "ilurco",
+    "name": "ILURCO",
+    "logo": "/assets/brand-ilurco.png",
+    "country_ka": "ესპანეთი",
+    "country_en": "Spain"
+  },
+  {
+    "slug": "norma",
+    "name": "Norma",
+    "logo": "/assets/brand-norma.png",
+    "country_ka": "გერმანია",
+    "country_en": "Germany"
+  },
+  {
+    "slug": "aydin",
+    "name": "AYDIN",
+    "logo": "/assets/brand-aydin.png",
+    "country_ka": "თურქეთი",
+    "country_en": "Turkey"
+  }
+]

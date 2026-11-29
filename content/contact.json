@@ -1,0 +1,20 @@
+{
+  "contact": {
+    "phone": "+995 592 68 57 57",
+    "email": "info@gic.com.ge",
+    "address_ka": "ი. ჭავჭავაძის გამზ. #30, თბილისი",
+    "address_en": "30 I. Chavchavadze Ave, Tbilisi",
+    "map": "https://maps.app.goo.gl/XN43CipzVdFyaz689",
+    "facebook": "",
+    "instagram": "",
+    "linkedin": "",
+    "whatsapp": ""
+  },
+  "cta": {
+    "enabled": true,
+    "title_ka": "გჭირდებათ დამცავი ფირი?",
+    "title_en": "Need window film?",
+    "text_ka": "დაგვირეკეთ ან მოგვწერეთ — შეგირჩევთ თქვენს ობიექტზე შესაფერის ფირს.",
+    "text_en": "Call or write to us — we will help you choose the right film for your building."
+  }
+}

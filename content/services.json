@@ -1,0 +1,29 @@
+{
+  "image": "/images/axis-business-center.jpg",
+  "items": [
+    {
+      "ka": "ენერგოეფექტური და უსაფრთხოების ფირების მონტაჟი",
+      "en": "Installation of energy-efficient and security films"
+    },
+    {
+      "ka": "MEP პროექტირება (შიდა საინჟინრო ქსელები)",
+      "en": "MEP design (internal engineering networks)"
+    },
+    {
+      "ka": "გათბობის, გაგრილებისა და ვენტილაციის სისტემების მონტაჟი (HVAC)",
+      "en": "Heating, cooling and ventilation (HVAC) installation"
+    },
+    {
+      "ka": "ელექტროობისა და სუსტი დენების სისტემების ინსტალაცია",
+      "en": "Electrical and low-current systems installation"
+    },
+    {
+      "ka": "სახანძრო უსაფრთხოების სისტემების მოწყობა",
+      "en": "Fire safety systems"
+    },
+    {
+      "ka": "წყლის ლითონის საცავებისა და რეზერვუარების მონტაჟი",
+      "en": "Metal water tanks and reservoirs installation"
+    }
+  ]
+}
