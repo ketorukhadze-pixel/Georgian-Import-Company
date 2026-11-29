@@ -315,5 +315,10 @@
     "company_en": "GIC LLC",
     "rights_ka": "ყველა უფლება დაცულია.",
     "rights_en": "All rights reserved."
+  },
+  "header_nav": ["projects", "services", "films", "news", "contact"],
+  "footer": {
+    "layout": "about-pages-contact",
+    "logo": "/assets/logo-gic-white.png"
   }
 }
