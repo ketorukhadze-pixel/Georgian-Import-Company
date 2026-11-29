@@ -476,3 +476,40 @@ content:
           - name: rights_en
             label: All rights reserved (English)
             type: string
+            - name: header_nav
+        label: ჰედერის მენიუ (პუნქტების თანმიმდევრობა)
+        type: string
+        list: true
+        options:
+          values:
+            - value: projects
+              label: შესრულებული პროექტები
+            - value: services
+              label: მომსახურება
+            - value: films
+              label: დამცავი ფირები
+            - value: news
+              label: სიახლეები
+            - value: contact
+              label: კონტაქტი
+
+      - name: footer
+        label: ფუთერი (სვეტების თანმიმდევრობა და ლოგო)
+        type: object
+        fields:
+          - name: layout
+            label: სვეტების თანმიმდევრობა
+            type: select
+            options:
+              values:
+                - value: about-pages-contact
+                  label: 1. ლოგო და აღწერა | 2. გვერდები | 3. კონტაქტი
+                - value: about-contact-pages
+                  label: 1. ლოგო და აღწერა | 2. კონტაქტი | 3. გვერდები
+                - value: contact-pages-about
+                  label: 1. კონტაქტი | 2. გვერდები | 3. ლოგო და აღწერა
+                - value: pages-contact-about
+                  label: 1. გვერდები | 2. კონტაქტი | 3. ლოგო და აღწერა
+          - name: logo
+            label: ფუთერის თეთრი ლოგო (ცარიელი = სტანდარტული)
+            type: image
