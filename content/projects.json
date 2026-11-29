@@ -51,6 +51,18 @@
     "hidden": false
   },
   {
+    "title_ka": "სტარბაქსი თბილისი",
+    "title_en": "Starbucks Tbilisi",
+    "date": "2026-10-16",
+    "image": "/images/project-starbucks-tbilisi.jpg",
+    "description_ka": "ვიტრინის მინებზე დამონტაჟდა ბრინჯაოსფერი ფირი სითბოსა და UV სხივებისგან დასაცავად.",
+    "description_en": "Bronze heat and UV protection film on the storefront windows.",
+    "film_type_ka": "მზისგან დამცავი ფირი",
+    "film_type_en": "Sun-control film",
+    "slug": "starbucks-tbilisi",
+    "hidden": false
+  },
+  {
     "title_ka": "GIRTEKA",
     "title_en": "GIRTEKA",
     "date": "2026-10-30",
@@ -228,18 +240,6 @@
     "film_type_ka": "გამჭვირვალე თბოდამცავი ფირი",
     "film_type_en": "Clear heat-control film",
     "slug": "pharmadepot-telavi",
-    "hidden": false
-  },
-  {
-    "title_ka": "სტარბაქსი თბილისი",
-    "title_en": "Starbucks Tbilisi",
-    "date": "2026-10-16",
-    "image": "/images/project-starbucks-tbilisi.jpg",
-    "description_ka": "ვიტრინის მინებზე დამონტაჟდა ბრინჯაოსფერი ფირი სითბოსა და UV სხივებისგან დასაცავად.",
-    "description_en": "Bronze heat and UV protection film on the storefront windows.",
-    "film_type_ka": "მზისგან დამცავი ფირი",
-    "film_type_en": "Sun-control film",
-    "slug": "starbucks-tbilisi",
     "hidden": false
   },
   {
