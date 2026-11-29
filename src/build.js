@@ -21,9 +21,15 @@ const rawProjects = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/projects
 const ASSET_V = Date.now().toString(36);
 
 /* ---------------- helpers ---------------- */
-const esc = (s) => String(s == null ? '' : s)
-  .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
-  .replace(/"/g, '"').replace(/'/g, ''');
+const esc = (s) => {
+  const AMP = String.fromCharCode(38);
+  return String(s == null ? '' : s)
+    .replace(/&/g, AMP + 'amp;')
+    .replace(/</g, AMP + 'lt;')
+    .replace(/>/g, AMP + 'gt;')
+    .replace(/"/g, AMP + 'quot;')
+    .replace(/'/g, AMP + '#39;');
+};
 
 const t = (key, lang) => {
   const s = site.strings || {};
