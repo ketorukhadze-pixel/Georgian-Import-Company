@@ -505,7 +505,7 @@ function homePage(lang) {
           itemListElement: (site.films || []).map((f) => ({
             '@type': 'Offer',
             itemOffered: {
-              '@type': 'Product',
+              '@type': 'Service',
               name: f[lang] || f.ka || f.en || '',
               description: pick(f, 'desc', lang),
               image: absMedia(f.image || `/assets/film-${f.slug}.jpg`),

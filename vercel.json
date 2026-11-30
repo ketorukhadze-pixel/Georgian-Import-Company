@@ -8,6 +8,10 @@
     { "source": "/gic", "destination": "/", "permanent": true },
     { "source": "/gic/", "destination": "/", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/page3.html", "destination": "/", "permanent": true },
+    { "source": "/page5.html", "destination": "/", "permanent": true },
+    { "source": "/page12.html", "destination": "/", "permanent": true },
 
     { "source": "/gic/%E1%83%9B%E1%83%9D%E1%83%9B%E1%83%A1%E1%83%90%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91%E1%83%90", "destination": "/services/", "permanent": true },
     { "source": "/gic/%E1%83%9B%E1%83%9D%E1%83%9B%E1%83%A1%E1%83%90%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91%E1%83%90/", "destination": "/services/", "permanent": true },
